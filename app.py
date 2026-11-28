@@ -38,7 +38,7 @@ GRADE_LABELS = {
     "error": "⛔ Error",
 }
 
-st.set_page_config(page_title="Am I Covered", page_icon="🛡️", layout="centered")
+st.set_page_config(page_title="Am I Covered?", page_icon="🛡️", layout="centered")
 apply_style()
 
 
@@ -56,7 +56,7 @@ def password_gate():
 
     with st.container(key="hero"):
         with st.container(key="brand_gate"):
-            st.title("Am I Covered")
+            st.title("Am I Covered?")
         st.write("This demo is password protected.")
     entered = st.text_input("Password", type="password")
     if entered == expected:
@@ -215,7 +215,7 @@ st.session_state.setdefault("seen_uploads", set())
 # ---------- Sidebar: your policies ----------
 with st.sidebar:
     with st.container(key="brand_sidebar"):
-        st.title("Am I Covered")
+        st.title("Am I Covered?")
     st.caption(
         "Ask questions about your insurance policies. "
         "Answers come only from the documents, with page citations."

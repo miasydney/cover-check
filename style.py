@@ -8,12 +8,12 @@ import streamlit as st
 
 CSS = """
 <style>
-  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@800&display=swap");
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap");
 
   /* The app name: a thick sans-serif wordmark (headings elsewhere stay serif) */
   [class*="st-key-brand_"] h1 {
-    font-family: "Inter", sans-serif !important; font-weight: 800 !important;
-    letter-spacing: -0.035em; line-height: 1.05;
+    font-family: "Inter", sans-serif !important; font-weight: 700 !important; text-transform: uppercase;
+    letter-spacing: -0.01em; line-height: 1.05;
   }
   /* Soft peach-to-mauve gradient behind the whole app */
   [data-testid="stApp"] {
