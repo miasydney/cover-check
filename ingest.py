@@ -25,14 +25,31 @@ def get_embedder():
     return TextEmbedding(model_name=EMBEDDING_MODEL)
 
 
+def printed_page_areas(page):
+    """Return the area(s) of one PDF page that hold a single printed page.
+
+    Many policy booklets are saved as two-page spreads: one landscape PDF page
+    holds two printed pages side by side. We split those down the middle so
+    citations match the numbers printed in the booklet, not the PDF viewer's count.
+    """
+    r = page.rect
+    if r.width > r.height:  # landscape = a spread of two printed pages
+        middle = r.x0 + r.width / 2
+        return [pymupdf.Rect(r.x0, r.y0, middle, r.y1), pymupdf.Rect(middle, r.y0, r.x1, r.y1)]
+    return [r]
+
+
 def extract_pages(pdf_bytes):
-    """Return a list of (page_number, text). Page numbers start at 1, like the printed PDF."""
+    """Return a list of (printed_page_number, text), numbering printed pages from 1."""
     pages = []
+    page_number = 0
     with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
-        for i, page in enumerate(doc):
-            text = " ".join(page.get_text().split())  # collapse newlines and runs of spaces
-            if text:
-                pages.append((i + 1, text))
+        for page in doc:
+            for area in printed_page_areas(page):
+                page_number += 1  # count blank pages too, so later numbers stay correct
+                text = " ".join(page.get_text(clip=area).split())  # collapse whitespace
+                if text:
+                    pages.append((page_number, text))
     return pages
 
 
