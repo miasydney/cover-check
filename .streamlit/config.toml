@@ -1,6 +1,15 @@
 [theme]
 base = "light"
-primaryColor = "#1F3A5F"
+primaryColor = "#1F3A5F"          # navy: buttons, links, active tab
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F4F6F9"
-textColor = "#1A1A1A"
+secondaryBackgroundColor = "#F3F6FA"
+textColor = "#1A2433"
+linkColor = "#1F3A5F"
+borderColor = "#E3E8EF"
+showWidgetBorder = true
+baseRadius = "10px"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFontWeights = [700, 600, 600]
+
+[theme.sidebar]
+backgroundColor = "#F3F6FA"
