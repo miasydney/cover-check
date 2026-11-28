@@ -1,0 +1,27 @@
+id,question,type,expected_answer,app_answer,grade,reason,expected_pages,cited_pages,page_match,steps
+1,Am I covered for hail damage to my car?,answerable,"Yes. Accidental loss or damage to your car from weather events, including hail, is covered during the period of insurance. The basic excess applies to weather event claims.","Yes, hail damage looks covered. The policy covers accidental loss or damage to your car from incidents during your period of insurance, including weather events. It says weather events can include storms, floods and hail (p. 12).
+
+**Limits and excesses**
+- **Excess:** The basic excess applies to each claim, including weather event claims (p. 32). Your policy details document shows your excess amounts (p. 32).
+- **Maximum payout:** The most the insurer will pay is your car's agreed value (p. 31).
+- **Age and licence rule:** One requirement on p. 32 is a full unrestricted Australian licence and being 25 or over. It doesn't apply if you're claiming for hail, storm, cyclone, bushfire or flood damage (p. 32). The search result was cut off, so I can't see the full wording.
+
+**Exclusions that could still apply**
+- There's no cover if the car isn't registered at the time of the incident (p. 24).
+- There's no cover if the car is unroadworthy, for example with unrepaired damage or rust that makes it unsafe to drive (p. 24).
+- There's no cover if reasonable steps weren't taken to keep the car safe and prevent loss (p. 24).
+- The general exclusions on pages 22–25 also apply.
+
+This is general information about the document, not advice. The insurer can confirm how it applies to your situation.",correct,"The app confirms hail is covered as a weather event during the period of insurance and that the basic excess applies to weather event claims, matching the expected answer; the extra details on limits, the licence rule and exclusions are supported by the cited policy text.","12, 32","12, 24, 31, 32",yes,"Searched: 'hail damage' -> pages 12, 25, 29, 32 | Searched: 'storm, flood, natural events cover exclusions' -> pages 12, 22, 23, 24, 44 | Searched: 'excess amount payable for claim' -> pages 21, 27, 31, 32 | Answered"
+2,Does this policy pay vet bills if my dog is injured in a crash?,unanswerable,The policy doesn't answer this question. It does not mention cover for pets or vet bills.,"I couldn't find anything in the policy that covers vet bills for an injured dog. The policy doesn't answer this question directly, so it's worth contacting the insurer to confirm.
+
+The policy is a car insurance policy. Here is what the search turned up:
+- It covers accidental loss or damage to your car, such as from a collision (p. 12).
+- It includes a list of extra benefits. These are rental car, emergency repairs, towing, transport, emergency accommodation, key replacement, and baby capsules and child seats (p. 11). Pets and vet costs aren't on that list.
+- Legal liability cover applies to damage you cause to other people's cars or property. It doesn't apply to claims arising from death or bodily injury (p. 20).",correct,"The app says the policy doesn't answer the question and finds no cover for pets or vet bills, matching the expected answer, and its supporting details (extra benefits list, collision cover, liability exclusion for bodily injury) are accurately drawn from the cited pages.",,"11, 12, 20",n/a,"Searched: 'vet bills dog injured in accident' -> pages 5, 17, 20, 27, 31 | Searched: 'pets animals injured in collision cover' -> pages 5, 11, 12, 14, 20 | Searched: 'exclusions animals pets veterinary' -> pages 5, 10, 22, 23, 24 | Answered"
+3,Do I pay the under 25 excess if my 17 year old learner crashes my car while I'm supervising?,tricky,"No, if the learner was supervised by someone aged 25 or over with a full unrestricted Australian licence, the Under 25 Driver excess doesn't apply. The basic excess still applies.","Probably not, as long as the supervisor meets the policy's conditions. The Under 25 Driver excess is added to the Basic excess when the driver of your car is under 25 when the incident happens (p. 32). There is an exception, though. You don't pay it if the driver was a learner driver supervised by the holder of a full unrestricted Australian driver's licence who is 25 or over (p. 32).
+
+- **If you meet those conditions:** you hold a full unrestricted licence and are 25 or over. The Under 25 excess shouldn't apply. The Basic excess still applies to the claim (p. 32). The Basic excess is waived only if someone else was at fault and you can give us their identifying details (p. 32).
+- **Cover generally:** the policy doesn't cover a driver who is unlicensed or isn't following the conditions of their licence (p. 5). The full exclusions are on p. 22, which my search didn't return. Whether a learner is covered depends on those terms.
+
+I can't say how this applies to your situation. Contact the insurer to confirm.",correct,"The app says the Under 25 excess doesn't apply when the learner is supervised by a full unrestricted licence holder aged 25 or over, and that the Basic excess still applies. Both points match the expected answer and the cited policy text. The hedging and the extra detail about the at-fault waiver and exclusions are also supported by the policy text.",32,"5, 32",yes,"Searched: 'under 25 excess' -> pages 32, 46 | Searched: 'learner driver supervised excess' -> pages 1, 32 | Searched: 'age-based excess youngest driver unlicensed driver' -> pages 5, 32, 36 | Answered"

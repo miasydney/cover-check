@@ -11,6 +11,7 @@ import anthropic
 import streamlit as st
 
 from agent import run_agent
+from evaluate import latest_results, load_questions, run_eval, save_results, summarise
 from ingest import build_index, file_hash
 from retrieval import search
 
@@ -113,6 +114,47 @@ with st.sidebar:
 # ---------- Main area ----------
 ask_tab, eval_tab, search_tab = st.tabs(["Ask", "Evaluation", "Retrieval debug"])
 
+with eval_tab:
+    # The test questions are written for the sample policy, so the eval always uses it.
+    st.subheader("Evaluation")
+    questions = load_questions()
+    st.caption(
+        f"Runs {len(questions)} test questions from eval/questions.json against the sample policy. "
+        "A separate Claude call grades each answer against the expected answer."
+    )
+    if st.button("Run test set", type="primary"):
+        sample_bytes = SAMPLE_POLICY.read_bytes()
+        sample_index = build_index(file_hash(sample_bytes), sample_bytes)
+        progress = st.progress(0.0, text="Starting...")
+        rows = run_eval(
+            get_client(), sample_index, questions,
+            on_progress=lambda done, total: progress.progress(done / total, text=f"{done} / {total} questions"),
+        )
+        save_results(rows)
+        progress.empty()
+
+    rows, path = latest_results()
+    if rows is None:
+        st.info("No results yet. Click **Run test set**.")
+    else:
+        st.markdown(f"### {summarise(rows)}")
+        st.caption(f"Results from {path.name}")
+        table = [
+            {
+                "Question": r["question"],
+                "Type": r["type"],
+                "Expected answer": r["expected_answer"],
+                "App answer": r["app_answer"],
+                "Grade": r["grade"],
+                "Why": r["reason"],
+                "Pages expected": r["expected_pages"],
+                "Pages cited": r["cited_pages"],
+                "Right page?": r["page_match"],
+            }
+            for r in rows
+        ]
+        st.dataframe(table, hide_index=True)
+
 if index is None or not index["chunks"]:
     with ask_tab:
         st.subheader("Start by choosing a policy")
@@ -161,9 +203,6 @@ with ask_tab:
             except anthropic.APIError as error:
                 st.session_state["messages"].pop()  # drop the unanswered question
                 st.error(f"Claude API error: {error}")
-
-with eval_tab:
-    st.info("The evaluation runner arrives in step 5.")
 
 with search_tab:
     # Debug view: see exactly what retrieval returns for a query, without Claude.

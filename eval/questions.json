@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "question": "Am I covered for hail damage to my car?",
+    "expected_answer": "Yes. Accidental loss or damage to your car from weather events, including hail, is covered during the period of insurance. The basic excess applies to weather event claims.",
+    "expected_pages": [12, 32],
+    "type": "answerable"
+  },
+  {
+    "id": 2,
+    "question": "Does this policy pay vet bills if my dog is injured in a crash?",
+    "expected_answer": "The policy doesn't answer this question. It does not mention cover for pets or vet bills.",
+    "expected_pages": [],
+    "type": "unanswerable"
+  },
+  {
+    "id": 3,
+    "question": "Do I pay the under 25 excess if my 17 year old learner crashes my car while I'm supervising?",
+    "expected_answer": "No, if the learner was supervised by someone aged 25 or over with a full unrestricted Australian licence, the Under 25 Driver excess doesn't apply. The basic excess still applies.",
+    "expected_pages": [32],
+    "type": "tricky"
+  }
+]
