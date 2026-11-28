@@ -15,8 +15,13 @@ from ingest import build_index, file_hash
 from retrieval import search
 
 SAMPLE_POLICY = Path(__file__).parent / "data" / "sample_policy.pdf"
+EXAMPLE_QUESTIONS = [
+    "Am I covered for hail damage?",
+    "What is the basic excess?",
+    "Will I get a rental car after an accident?",
+]
 
-st.set_page_config(page_title="Cover Check", page_icon="🛡️", layout="wide")
+st.set_page_config(page_title="Cover Check", page_icon="🛡️", layout="centered")
 
 
 def password_gate():
@@ -31,7 +36,7 @@ def password_gate():
     if st.session_state.get("authenticated"):
         return
 
-    st.title("Cover Check")
+    st.title("🛡️ Cover Check")
     entered = st.text_input("Password", type="password")
     if entered == expected:
         st.session_state["authenticated"] = True
@@ -41,36 +46,11 @@ def password_gate():
     st.stop()  # nothing below this line runs until the password is right
 
 
-password_gate()
-
-# ---------- Sidebar: choose a policy ----------
-with st.sidebar:
-    st.header("Policy")
-    uploaded = st.file_uploader("Upload a policy PDF", type="pdf")
-    if uploaded is not None:
-        st.session_state["pdf_bytes"] = uploaded.getvalue()
-        st.session_state["pdf_name"] = uploaded.name
-
-    if st.button("Use sample policy"):
-        if SAMPLE_POLICY.exists():
-            st.session_state["pdf_bytes"] = SAMPLE_POLICY.read_bytes()
-            st.session_state["pdf_name"] = SAMPLE_POLICY.name
-        else:
-            st.error("No sample policy found at data/sample_policy.pdf.")
-
-# Build (or fetch from cache) the index for whichever PDF is selected.
-index = None
-if "pdf_bytes" in st.session_state:
-    pdf_bytes = st.session_state["pdf_bytes"]
-    pdf_hash = file_hash(pdf_bytes)
-    index = build_index(pdf_hash, pdf_bytes)
-    # A new policy means a fresh conversation.
-    if st.session_state.get("chat_pdf_hash") != pdf_hash:
-        st.session_state["chat_pdf_hash"] = pdf_hash
-        st.session_state["messages"] = []
-    with st.sidebar:
-        st.caption(f"**{st.session_state['pdf_name']}**")
-        st.caption(f"Indexed: {index['num_pages']} pages, {len(index['chunks'])} chunks")
+def select_policy(pdf_bytes, name):
+    """Remember which policy is active. A new policy starts a fresh conversation."""
+    st.session_state["pdf_bytes"] = pdf_bytes
+    st.session_state["pdf_name"] = name
+    st.session_state["messages"] = []
 
 
 @st.cache_resource
@@ -83,9 +63,9 @@ def show_answer(message):
     """Draw one assistant answer: text, then Sources and Agent steps expanders."""
     st.markdown(message["content"])
     if message.get("sources"):
-        with st.expander("Sources"):
+        with st.expander(f"Sources ({len(message['sources'])})"):
             for source in message["sources"]:
-                st.markdown(f"**Page {source['page']}** · `{source['id']}`")
+                st.markdown(f"**Page {source['page']}**")
                 st.caption(source["text"])
     if message.get("steps"):
         with st.expander("Agent steps"):
@@ -93,24 +73,65 @@ def show_answer(message):
                 st.markdown(f"{i}. {step}")
 
 
-# ---------- Main area ----------
-st.title("Cover Check")
-st.write(
-    "Ask questions about an insurance policy. "
-    "Answers come only from the document, with page citations."
-)
+password_gate()
 
-ask_tab, eval_tab, search_tab = st.tabs(["Ask", "Evaluation", "Search test"])
+# ---------- Sidebar: about + choose a policy ----------
+with st.sidebar:
+    st.title("🛡️ Cover Check")
+    st.write(
+        "Ask questions about an insurance policy. "
+        "Answers come only from the document, with page citations."
+    )
+    st.divider()
+
+    uploaded = st.file_uploader("Upload a policy PDF", type="pdf")
+    # The uploader returns the same file on every rerun, so only act when it's a new file.
+    if uploaded is not None and uploaded.file_id != st.session_state.get("upload_id"):
+        st.session_state["upload_id"] = uploaded.file_id
+        select_policy(uploaded.getvalue(), uploaded.name)
+
+    if st.button("Use sample policy", width="stretch"):
+        if SAMPLE_POLICY.exists():
+            select_policy(SAMPLE_POLICY.read_bytes(), "Sample: Comprehensive car insurance PDS")
+        else:
+            st.error("No sample policy found at data/sample_policy.pdf.")
+
+# Build (or fetch from cache) the index for whichever PDF is selected.
+index = None
+if "pdf_bytes" in st.session_state:
+    pdf_bytes = st.session_state["pdf_bytes"]
+    index = build_index(file_hash(pdf_bytes), pdf_bytes)
+    with st.sidebar:
+        st.divider()
+        st.markdown(f"**Current policy**  \n{st.session_state['pdf_name']}")
+        st.caption(f"Indexed: {index['num_pages']} pages, {len(index['chunks'])} chunks")
+
+with st.sidebar:
+    st.divider()
+    st.caption("General information about the document, not advice.")
+
+# ---------- Main area ----------
+ask_tab, eval_tab, search_tab = st.tabs(["Ask", "Evaluation", "Retrieval debug"])
 
 if index is None or not index["chunks"]:
     with ask_tab:
+        st.subheader("Start by choosing a policy")
         if index is None:
-            st.info("Upload a policy PDF or click **Use sample policy** in the sidebar.")
+            st.write("Upload a policy PDF or click **Use sample policy** in the sidebar.")
         else:
             st.warning("No text found in this PDF. It may be a scanned image.")
     st.stop()
 
 with ask_tab:
+    # Example questions, shown until the conversation starts.
+    example_clicked = None
+    if not st.session_state["messages"]:
+        st.subheader("Ask about your cover")
+        st.caption("Try an example:")
+        for column, example in zip(st.columns(3), EXAMPLE_QUESTIONS):
+            if column.button(example, width="stretch"):
+                example_clicked = example
+
     # Replay the conversation so far (Streamlit redraws everything on each rerun).
     for message in st.session_state["messages"]:
         with st.chat_message(message["role"]):
@@ -119,7 +140,8 @@ with ask_tab:
             else:
                 st.markdown(message["content"])
 
-    question = st.chat_input("Ask about your cover, e.g. Am I covered for hail damage?")
+    typed = st.chat_input("Ask about your cover, e.g. Is flood damage covered?")
+    question = typed or example_clicked
     if question:
         st.session_state["messages"].append({"role": "user", "content": question})
         with st.chat_message("user"):
@@ -134,9 +156,10 @@ with ask_tab:
                     "sources": result["sources"],
                     "steps": result["steps"],
                 }
-                show_answer(message)
                 st.session_state["messages"].append(message)
+                st.rerun()  # redraw from the saved history, so example buttons disappear cleanly
             except anthropic.APIError as error:
+                st.session_state["messages"].pop()  # drop the unanswered question
                 st.error(f"Claude API error: {error}")
 
 with eval_tab:
@@ -144,6 +167,7 @@ with eval_tab:
 
 with search_tab:
     # Debug view: see exactly what retrieval returns for a query, without Claude.
+    st.caption("See exactly which chunks retrieval returns for a query, before Claude sees them.")
     query = st.text_input("Search the policy", placeholder="e.g. hail damage to my car")
     if query:
         for result in search(index, query):
