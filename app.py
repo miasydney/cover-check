@@ -12,13 +12,12 @@ import streamlit as st
 
 from agent import run_agent
 from evaluate import latest_results, load_questions, run_eval, save_results, summarise
-from highlight import escape_dollars, highlight, key_terms
+from highlight import escape_dollars, highlight, key_terms, link_citations
 from ingest import build_index, file_hash
 from retrieval import search
 from style import apply_style
 
 SAMPLE_POLICY = Path(__file__).parent / "data" / "sample_policy.pdf"
-SAMPLE_NAME = "Sample: Comprehensive car insurance PDS"
 # Shown as tappable speech bubbles on the home screen.
 EXAMPLE_QUESTIONS = [
     "Am I covered for hail damage?",
@@ -26,6 +25,11 @@ EXAMPLE_QUESTIONS = [
     "Do I get a rental car if someone crashes into me?",
     "What if my 17 year old learner crashes my car?",
 ]
+# Emoji picker options for the type of insurance.
+POLICY_TYPES = {
+    "🚗": "Car", "🏠": "Home", "🩺": "Health", "🐶": "Pet",
+    "✈️": "Travel", "❤️": "Life", "🏢": "Business", "📄": "Other",
+}
 GRADE_LABELS = {
     "correct": "✅ Correct",
     "partial": "🟡 Partial",
@@ -62,18 +66,86 @@ def password_gate():
     st.stop()  # nothing below this line runs until the password is right
 
 
-def select_policy(pdf_bytes, name):
-    """Remember which policy is active. A new policy starts a fresh conversation."""
-    st.session_state["pdf_bytes"] = pdf_bytes
-    st.session_state["pdf_name"] = name
-    st.session_state["messages"] = []
+# ---------- Policies: several can be uploaded; one is "active" at a time ----------
+# st.session_state["policies"] maps an id to {"pdf_bytes", "num_pages", "num_chunks", "messages"}.
+# Each policy's emoji and title live in widget state (keys emoji_<id> and title_<id>),
+# so the sidebar picker and text box edit them directly.
+
+def guess_type(filename):
+    """Pick a starting emoji from the file name; the user can change it."""
+    name = filename.lower()
+    for words, emoji in [
+        (("car", "motor", "vehicle"), "🚗"), (("home", "house", "contents", "building"), "🏠"),
+        (("health", "hospital", "medical"), "🩺"), (("pet", "dog", "cat"), "🐶"),
+        (("travel",), "✈️"), (("life",), "❤️"), (("business",), "🏢"),
+    ]:
+        if any(word in name for word in words):
+            return emoji
+    return "📄"
 
 
-def use_sample_policy():
+def add_policy(pdf_bytes, title, emoji):
+    """Index a new policy and make it the active one. Re-adding the same file just selects it."""
+    pdf_hash = file_hash(pdf_bytes)
+    policy_id = pdf_hash[:10]
+    if policy_id not in st.session_state["policies"]:
+        index = build_index(pdf_hash, pdf_bytes)
+        st.session_state["policies"][policy_id] = {
+            "pdf_bytes": pdf_bytes,
+            "num_pages": index["num_pages"],
+            "num_chunks": len(index["chunks"]),
+            "messages": [],
+        }
+        st.session_state[f"emoji_{policy_id}"] = emoji
+        st.session_state[f"title_{policy_id}"] = title
+    st.session_state["active_id"] = policy_id
+
+
+def add_sample_policy():
     if SAMPLE_POLICY.exists():
-        select_policy(SAMPLE_POLICY.read_bytes(), SAMPLE_NAME)
+        add_policy(SAMPLE_POLICY.read_bytes(), "Sample car policy", "🚗")
     else:
         st.error("No sample policy found at data/sample_policy.pdf.")
+
+
+def remove_policy(policy_id):
+    del st.session_state["policies"][policy_id]
+    if st.session_state.get("active_id") == policy_id:
+        st.session_state["active_id"] = next(iter(st.session_state["policies"]), None)
+
+
+def policy_label(policy_id):
+    emoji = st.session_state.get(f"emoji_{policy_id}") or "📄"
+    title = st.session_state.get(f"title_{policy_id}") or "Untitled policy"
+    return f"{emoji} {title}"
+
+
+def policy_card(policy_id, policy, is_active):
+    """One sidebar card: emoji picker, editable title, upload status, and select/remove."""
+    key = f"policy_active_{policy_id}" if is_active else f"policy_{policy_id}"
+    with st.container(border=True, key=key):
+        emoji_col, title_col = st.columns([1, 3], vertical_alignment="center", gap="small")
+        with emoji_col:
+            with st.popover(st.session_state.get(f"emoji_{policy_id}") or "📄", help="Type of insurance"):
+                st.pills(
+                    "Type of insurance",
+                    options=list(POLICY_TYPES),
+                    format_func=lambda emoji: f"{emoji} {POLICY_TYPES[emoji]}",
+                    key=f"emoji_{policy_id}",
+                )
+        with title_col:
+            st.text_input("Title", key=f"title_{policy_id}", label_visibility="collapsed",
+                          placeholder="Name this policy")
+        st.caption(f":material/check_circle: Uploaded · {policy['num_pages']} pages")
+        select_col, remove_col = st.columns([3, 2], vertical_alignment="center")
+        if is_active:
+            select_col.markdown(":gray-badge[Selected]")
+        elif select_col.button("Ask about this", key=f"select_{policy_id}", type="tertiary"):
+            st.session_state["active_id"] = policy_id
+            st.rerun()
+        if remove_col.button("Remove", key=f"remove_{policy_id}", type="tertiary"):
+            remove_policy(policy_id)
+            st.rerun()
 
 
 @st.cache_resource
@@ -92,7 +164,7 @@ def show_hero(has_policy):
         for i, example in enumerate(EXAMPLE_QUESTIONS):
             if st.button(example, key=f"bubble_{i}"):
                 if not has_policy:
-                    use_sample_policy()
+                    add_sample_policy()
                 st.session_state["pending_question"] = example
                 st.rerun()
 
@@ -105,99 +177,116 @@ def show_hero(has_policy):
             st.write("Answers come only from your policy document, with the page for every fact.")
     if not has_policy:
         if st.button("Try it with a sample policy", type="primary", width="stretch"):
-            use_sample_policy()
+            add_sample_policy()
             st.rerun()
-        st.caption("Or upload your own policy PDF in the sidebar.", text_alignment="center")
+        st.caption("Or upload your own policy PDFs in the sidebar.", text_alignment="center")
 
 
-def show_answer(message):
-    """Draw one assistant answer: highlighted text, then Sources and Agent steps."""
-    terms = message.get("terms", [])
-    st.markdown(highlight(message["content"], terms))
-    if message.get("sources"):
-        pages = sorted({s["page"] for s in message["sources"]})
+def show_answer(message, message_id):
+    """Draw one answer: text with clickable page citations, then Sources and Agent steps.
+
+    Question words are highlighted only in the Sources, where they show the exact
+    policy wording that matched. Each citation like (p. 18) links to its passage.
+    """
+    sources = message.get("sources", [])
+    source_pages = {s["page"] for s in sources}
+    st.markdown(link_citations(message["content"], message_id, source_pages))
+    if sources:
+        pages = sorted(source_pages)
         label = f"Sources · page{'s' if len(pages) > 1 else ''} {', '.join(map(str, pages))}"
-        with st.expander(label, icon=":material/menu_book:"):
-            for source in message["sources"]:
-                st.markdown(f":gray-badge[Page {source['page']}]")
-                st.markdown(highlight(source["text"], terms))
+        with st.expander(label, icon=":material/menu_book:", key=f"sources_{message_id}"):
+            for page in pages:
+                with st.container(key=f"cite_{message_id}_{page}"):
+                    st.markdown(f":gray-badge[Page {page}]")
+                    for source in sources:
+                        if source["page"] == page:
+                            st.markdown(highlight(source["text"], message.get("terms", [])))
     if message.get("steps"):
-        with st.expander("Agent steps", icon=":material/route:"):
+        with st.expander("Agent steps", icon=":material/route:", key=f"steps_{message_id}"):
             for i, step in enumerate(message["steps"], start=1):
                 st.markdown(f"{i}. {escape_dollars(step)}")
 
 
 password_gate()
-st.session_state.setdefault("messages", [])
+st.session_state.setdefault("policies", {})
+st.session_state.setdefault("seen_uploads", set())
 
-# ---------- Sidebar: about + choose a policy ----------
+# ---------- Sidebar: your policies ----------
 with st.sidebar:
     st.title("Cover Check")
     st.caption(
-        "Ask questions about an insurance policy. "
-        "Answers come only from the document, with page citations."
+        "Ask questions about your insurance policies. "
+        "Answers come only from the documents, with page citations."
     )
     st.space("small")
 
-    uploaded = st.file_uploader("Upload a policy PDF", type="pdf")
-    # The uploader returns the same file on every rerun, so only act when it's a new file.
-    if uploaded is not None and uploaded.file_id != st.session_state.get("upload_id"):
-        st.session_state["upload_id"] = uploaded.file_id
-        select_policy(uploaded.getvalue(), uploaded.name)
+    uploads = st.file_uploader("Add policy PDFs", type="pdf", accept_multiple_files=True)
+    # The uploader returns every file on every rerun, so only add ones we haven't seen.
+    for upload in uploads or []:
+        if upload.file_id not in st.session_state["seen_uploads"]:
+            st.session_state["seen_uploads"].add(upload.file_id)
+            add_policy(upload.getvalue(), Path(upload.name).stem, guess_type(upload.name))
 
-    if st.button("Use sample policy", width="stretch"):
-        use_sample_policy()
-
-# Build (or fetch from cache) the index for whichever PDF is selected.
-index = None
-if "pdf_bytes" in st.session_state:
-    pdf_bytes = st.session_state["pdf_bytes"]
-    index = build_index(file_hash(pdf_bytes), pdf_bytes)
-    with st.sidebar:
-        st.space("small")
-        with st.container(border=True):
-            st.markdown(f"**{st.session_state['pdf_name']}**")
-            st.caption(f"Indexed {index['num_pages']} pages · {len(index['chunks'])} chunks")
-        if st.session_state["messages"] and st.button("Clear conversation", width="stretch", type="tertiary"):
-            st.session_state["messages"] = []
+    if not st.session_state["policies"]:
+        if st.button("Use sample policy", width="stretch"):
+            add_sample_policy()
             st.rerun()
+    else:
+        st.markdown(f"**Your policies** · {len(st.session_state['policies'])}")
+        for policy_id, policy in list(st.session_state["policies"].items()):
+            policy_card(policy_id, policy, policy_id == st.session_state.get("active_id"))
+        sample_id = file_hash(SAMPLE_POLICY.read_bytes())[:10] if SAMPLE_POLICY.exists() else None
+        if sample_id and sample_id not in st.session_state["policies"]:
+            if st.button("Add sample policy", type="tertiary", icon=":material/add:"):
+                add_sample_policy()
+                st.rerun()
 
-with st.sidebar:
     st.space("medium")
-    st.caption("General information about the document, not advice.")
+    st.caption("General information about the documents, not advice.")
 
+# The active policy, its index (cached by file hash) and its conversation.
+active_id = st.session_state.get("active_id")
+active = st.session_state["policies"].get(active_id)
+index = build_index(file_hash(active["pdf_bytes"]), active["pdf_bytes"]) if active else None
 has_policy = index is not None and bool(index["chunks"])
 
 # ---------- Main area ----------
 ask_tab, eval_tab, search_tab = st.tabs(["Ask", "Evaluation", "Retrieval debug"])
 
 with ask_tab:
+    messages = active["messages"] if active else []
     pending = st.session_state.pop("pending_question", None)
-    if not st.session_state["messages"] and not pending:
+    if active:
+        with st.container(key="active_policy"):
+            st.markdown(f":gray-badge[{policy_label(active_id)}]")
+    if not messages and not pending:
         show_hero(has_policy)
     if index is not None and not index["chunks"]:
         st.warning("No text found in this PDF. It may be a scanned image.")
 
     # Replay the conversation so far (Streamlit redraws everything on each rerun).
-    for message in st.session_state["messages"]:
+    for i, message in enumerate(messages):
         with st.chat_message(message["role"]):
             if message["role"] == "assistant":
-                show_answer(message)
+                show_answer(message, i)
             else:
                 st.markdown(escape_dollars(message["content"]))
 
     if has_policy:
+        if messages and st.button("Clear conversation", type="tertiary", icon=":material/refresh:"):
+            messages.clear()
+            st.rerun()
         typed = st.chat_input("Ask about your cover…")
         question = typed or pending
         if question:
-            st.session_state["messages"].append({"role": "user", "content": question})
+            messages.append({"role": "user", "content": question})
             with st.chat_message("user"):
                 st.markdown(escape_dollars(question))
             with st.chat_message("assistant"):
                 try:
                     with st.spinner("Reading your policy…"):
                         result = run_agent(get_client(), index, question)
-                    st.session_state["messages"].append({
+                    messages.append({
                         "role": "assistant",
                         "content": result["answer"],
                         "sources": result["sources"],
@@ -206,7 +295,7 @@ with ask_tab:
                     })
                     st.rerun()  # redraw from the saved history
                 except anthropic.APIError as error:
-                    st.session_state["messages"].pop()  # drop the unanswered question
+                    messages.pop()  # drop the unanswered question
                     st.error(f"Claude API error: {error}")
 
 with eval_tab:

@@ -46,6 +46,23 @@ def escape_dollars(text):
     return text.replace("$", "\\$")
 
 
+def link_citations(answer, message_id, source_pages):
+    """Turn '(p. 23)' into a clickable link to that page's passage in this answer's Sources.
+
+    Only pages that have a source passage get a link. The link target looks
+    like '#cite-3-23' (message 3, page 23); a small script in style.py opens
+    the Sources section and scrolls to it.
+    """
+    def link_numbers(match):
+        return re.sub(
+            r"\d+",
+            lambda n: f"[{n.group(0)}](#cite-{message_id}-{n.group(0)})" if int(n.group(0)) in source_pages else n.group(0),
+            match.group(0),
+        )
+
+    return re.sub(r"\(pp?\.[^)]*\)", link_numbers, escape_dollars(answer))
+
+
 def highlight(text, terms):
     """Return `text` with every match of `terms` wrapped in a highlight, ready for st.markdown."""
     text = escape_dollars(text)

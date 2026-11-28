@@ -70,11 +70,62 @@ CSS = """
   [data-testid="stMetric"] { padding: 0.8rem 1.1rem; }
   [data-testid="stMetricValue"] { font-family: "Newsreader", serif; }
 
+  /* Page citations in answers: small clickable chips */
+  a[href^="#cite-"] {
+    display: inline-block; padding: 0 0.45em; margin: 0 0.05em; border-radius: 999px;
+    background: #EFE3DF; color: #2A2424 !important; text-decoration: none !important;
+    font-size: 0.82em; font-weight: 600; line-height: 1.5;
+  }
+  a[href^="#cite-"]:hover { background: #1B1717; color: #FFFFFF !important; }
+  /* A source passage briefly glows when you jump to it */
+  .cite-flash { box-shadow: 0 0 0 3px rgba(236, 170, 145, 0.9); border-radius: 12px; transition: box-shadow 0.3s; }
+
+  /* Policy cards in the sidebar; the selected one gets a dark outline */
+  [class*="st-key-policy_"] { background: rgba(255, 255, 255, 0.6); border-radius: 16px; }
+  [class*="st-key-policy_active_"] { background: #FFFFFF; box-shadow: 0 0 0 1.5px #1B1717; }
+  [class*="st-key-policy_"] [data-testid="stPopover"] button {
+    padding: 0.25rem 0.55rem; min-height: 2.4rem; min-width: 2.9rem;
+  }
+  [class*="st-key-policy_"] [data-testid="stPopover"] button p { font-size: 1.35rem; line-height: 1; }
+
+  /* The active policy chip above the chat */
+  .st-key-active_policy [data-testid="stMarkdownContainer"] { text-align: center; }
+
   /* Quieter tabs */
   [data-testid="stTabs"] [role="tablist"] { justify-content: center; }
 </style>
 """
 
 
+# Clicking a citation like (p. 23): open that answer's Sources section, then scroll to
+# the page-23 passage and make it glow. The link is '#cite-<message>-<page>'; the
+# Sources expander has CSS class st-key-sources_<message>, and each passage
+# st-key-cite_<message>_<page>. Registered once, however many times Streamlit reruns.
+CITATION_SCRIPT = """
+<script>
+if (!window.coverCheckCitations) {
+  window.coverCheckCitations = true;
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#cite-"]');
+    if (!link) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const [, message, page] = link.getAttribute("href").match(/#cite-(\\d+)-(\\d+)/);
+    const details = document.querySelector(`.st-key-sources_${message} details`);
+    if (details && !details.open) details.querySelector("summary").click();
+    setTimeout(() => {
+      const passage = document.querySelector(`.st-key-cite_${message}_${page}`);
+      if (!passage) return;
+      passage.scrollIntoView({ behavior: "smooth", block: "center" });
+      passage.classList.add("cite-flash");
+      setTimeout(() => passage.classList.remove("cite-flash"), 1600);
+    }, 300);
+  }, true);
+}
+</script>
+"""
+
+
 def apply_style():
     st.html(CSS)
+    st.html(CITATION_SCRIPT, unsafe_allow_javascript=True)

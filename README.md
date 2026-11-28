@@ -34,6 +34,8 @@ Question ──► Claude agent ──► search_policy tool ──► top 5 chu
    - **Citation check:** any cited page that never appeared in the search results is flagged as a likely hallucination.
 4. **Evaluate** ([evaluate.py](evaluate.py)). Each question in [eval/questions.json](eval/questions.json) goes through the same agent. A separate Claude call (LLM-as-judge, using structured JSON output) grades the answer as `correct`, `partial`, `incorrect` or `hallucinated`. A plain code check confirms whether an expected page was cited. Every run is saved to `eval/results/`.
 
+**In the app:** you can upload several policies, give each a type emoji (🚗 🏠 🩺 🐶 …) and a title, and keep a separate conversation for each. Every page citation in an answer, like (p. 18), is a link that opens the Sources and jumps to that passage, where the question's words are highlighted in the policy text.
+
 No LangChain or other frameworks: just Python, the `anthropic` SDK, Streamlit, PyMuPDF, fastembed and numpy.
 
 ## Evaluation results
