@@ -15,15 +15,17 @@ from evaluate import latest_results, load_questions, run_eval, save_results, sum
 from highlight import escape_dollars, highlight, key_terms
 from ingest import build_index, file_hash
 from retrieval import search
+from style import apply_style
 
 SAMPLE_POLICY = Path(__file__).parent / "data" / "sample_policy.pdf"
-# Short button label -> the full question it sends.
-EXAMPLE_QUESTIONS = {
-    "Hail damage": "Am I covered for hail damage?",
-    "Basic excess": "What is the basic excess?",
-    "Rental car": "Will I get a rental car after an accident?",
-}
-EXAMPLE_ICONS = [":material/thunderstorm:", ":material/payments:", ":material/directions_car:"]
+SAMPLE_NAME = "Sample: Comprehensive car insurance PDS"
+# Shown as tappable speech bubbles on the home screen.
+EXAMPLE_QUESTIONS = [
+    "Am I covered for hail damage?",
+    "My keys were stolen. Will you pay to replace them?",
+    "Do I get a rental car if someone crashes into me?",
+    "What if my 17 year old learner crashes my car?",
+]
 GRADE_LABELS = {
     "correct": "✅ Correct",
     "partial": "🟡 Partial",
@@ -33,19 +35,7 @@ GRADE_LABELS = {
 }
 
 st.set_page_config(page_title="Cover Check", page_icon="🛡️", layout="centered")
-
-# A little CSS for spacing and card styling that the theme settings can't do.
-st.html("""
-<style>
-  .block-container { padding-top: 4rem; max-width: 860px; }
-  [data-testid="stChatMessage"] { padding: 0.75rem 1rem; border-radius: 12px; }
-  [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) {
-      background: #FFFFFF; border: 1px solid #E3E8EF;
-  }
-  [data-testid="stMetric"] { background: #F3F6FA; border-radius: 10px; padding: 0.75rem 1rem; }
-  [data-testid="stSidebar"] h1 { font-size: 1.6rem; }
-</style>
-""")
+apply_style()
 
 
 def password_gate():
@@ -60,8 +50,9 @@ def password_gate():
     if st.session_state.get("authenticated"):
         return
 
-    st.title("🛡️ Cover Check")
-    st.caption("This demo is password protected.")
+    with st.container(key="hero"):
+        st.title("Cover Check")
+        st.write("This demo is password protected.")
     entered = st.text_input("Password", type="password")
     if entered == expected:
         st.session_state["authenticated"] = True
@@ -78,10 +69,45 @@ def select_policy(pdf_bytes, name):
     st.session_state["messages"] = []
 
 
+def use_sample_policy():
+    if SAMPLE_POLICY.exists():
+        select_policy(SAMPLE_POLICY.read_bytes(), SAMPLE_NAME)
+    else:
+        st.error("No sample policy found at data/sample_policy.pdf.")
+
+
 @st.cache_resource
 def get_client():
     """One Anthropic client for the whole app. The key comes from secrets, never the code."""
     return anthropic.Anthropic(api_key=st.secrets["ANTHROPIC_API_KEY"])
+
+
+def show_hero(has_policy):
+    """The home screen: speech-bubble example questions and a big serif headline.
+
+    Tapping a bubble asks that question. With no policy chosen yet, it loads
+    the sample policy first.
+    """
+    with st.container(key="bubbles"):
+        for i, example in enumerate(EXAMPLE_QUESTIONS):
+            if st.button(example, key=f"bubble_{i}"):
+                if not has_policy:
+                    use_sample_policy()
+                st.session_state["pending_question"] = example
+                st.rerun()
+
+    with st.container(key="hero"):
+        if has_policy:
+            st.title("What would you like to know?")
+            st.write("Tap a question above, or type your own below.")
+        else:
+            st.title("Know exactly what your policy covers.")
+            st.write("Answers come only from your policy document, with the page for every fact.")
+    if not has_policy:
+        if st.button("Try it with a sample policy", type="primary", width="stretch"):
+            use_sample_policy()
+            st.rerun()
+        st.caption("Or upload your own policy PDF in the sidebar.", text_alignment="center")
 
 
 def show_answer(message):
@@ -93,9 +119,8 @@ def show_answer(message):
         label = f"Sources · page{'s' if len(pages) > 1 else ''} {', '.join(map(str, pages))}"
         with st.expander(label, icon=":material/menu_book:"):
             for source in message["sources"]:
-                with st.container(border=True):
-                    st.markdown(f":blue-badge[Page {source['page']}]")
-                    st.markdown(highlight(source["text"], terms))
+                st.markdown(f":gray-badge[Page {source['page']}]")
+                st.markdown(highlight(source["text"], terms))
     if message.get("steps"):
         with st.expander("Agent steps", icon=":material/route:"):
             for i, step in enumerate(message["steps"], start=1):
@@ -103,28 +128,25 @@ def show_answer(message):
 
 
 password_gate()
+st.session_state.setdefault("messages", [])
 
 # ---------- Sidebar: about + choose a policy ----------
 with st.sidebar:
-    st.title("🛡️ Cover Check")
+    st.title("Cover Check")
     st.caption(
         "Ask questions about an insurance policy. "
         "Answers come only from the document, with page citations."
     )
     st.space("small")
 
-    st.markdown("**Choose a policy**")
-    uploaded = st.file_uploader("Upload a policy PDF", type="pdf", label_visibility="collapsed")
+    uploaded = st.file_uploader("Upload a policy PDF", type="pdf")
     # The uploader returns the same file on every rerun, so only act when it's a new file.
     if uploaded is not None and uploaded.file_id != st.session_state.get("upload_id"):
         st.session_state["upload_id"] = uploaded.file_id
         select_policy(uploaded.getvalue(), uploaded.name)
 
-    if st.button("Use sample policy", icon=":material/description:", width="stretch"):
-        if SAMPLE_POLICY.exists():
-            select_policy(SAMPLE_POLICY.read_bytes(), "Sample: Comprehensive car insurance PDS")
-        else:
-            st.error("No sample policy found at data/sample_policy.pdf.")
+    if st.button("Use sample policy", width="stretch"):
+        use_sample_policy()
 
 # Build (or fetch from cache) the index for whichever PDF is selected.
 index = None
@@ -134,11 +156,9 @@ if "pdf_bytes" in st.session_state:
     with st.sidebar:
         st.space("small")
         with st.container(border=True):
-            st.markdown(f":material/check_circle: **{st.session_state['pdf_name']}**")
+            st.markdown(f"**{st.session_state['pdf_name']}**")
             st.caption(f"Indexed {index['num_pages']} pages · {len(index['chunks'])} chunks")
-        if st.session_state.get("messages") and st.button(
-            "Clear conversation", icon=":material/refresh:", width="stretch", type="tertiary"
-        ):
+        if st.session_state["messages"] and st.button("Clear conversation", width="stretch", type="tertiary"):
             st.session_state["messages"] = []
             st.rerun()
 
@@ -146,20 +166,58 @@ with st.sidebar:
     st.space("medium")
     st.caption("General information about the document, not advice.")
 
+has_policy = index is not None and bool(index["chunks"])
+
 # ---------- Main area ----------
-ask_tab, eval_tab, search_tab = st.tabs(
-    [":material/chat: Ask", ":material/fact_check: Evaluation", ":material/search: Retrieval debug"]
-)
+ask_tab, eval_tab, search_tab = st.tabs(["Ask", "Evaluation", "Retrieval debug"])
+
+with ask_tab:
+    pending = st.session_state.pop("pending_question", None)
+    if not st.session_state["messages"] and not pending:
+        show_hero(has_policy)
+    if index is not None and not index["chunks"]:
+        st.warning("No text found in this PDF. It may be a scanned image.")
+
+    # Replay the conversation so far (Streamlit redraws everything on each rerun).
+    for message in st.session_state["messages"]:
+        with st.chat_message(message["role"]):
+            if message["role"] == "assistant":
+                show_answer(message)
+            else:
+                st.markdown(escape_dollars(message["content"]))
+
+    if has_policy:
+        typed = st.chat_input("Ask about your cover…")
+        question = typed or pending
+        if question:
+            st.session_state["messages"].append({"role": "user", "content": question})
+            with st.chat_message("user"):
+                st.markdown(escape_dollars(question))
+            with st.chat_message("assistant"):
+                try:
+                    with st.spinner("Reading your policy…"):
+                        result = run_agent(get_client(), index, question)
+                    st.session_state["messages"].append({
+                        "role": "assistant",
+                        "content": result["answer"],
+                        "sources": result["sources"],
+                        "steps": result["steps"],
+                        "terms": key_terms(question),
+                    })
+                    st.rerun()  # redraw from the saved history
+                except anthropic.APIError as error:
+                    st.session_state["messages"].pop()  # drop the unanswered question
+                    st.error(f"Claude API error: {error}")
 
 with eval_tab:
     # The test questions are written for the sample policy, so the eval always uses it.
     questions = load_questions()
-    st.subheader("Evaluation")
+    st.header("Evaluation")
     st.caption(
         f"Runs {len(questions)} test questions from eval/questions.json against the sample policy. "
         "A separate Claude call grades each answer against the expected answer."
     )
-    if st.button("Run test set", type="primary", icon=":material/play_arrow:"):
+    if st.button("Run test set", type="primary"):
         sample_bytes = SAMPLE_POLICY.read_bytes()
         sample_index = build_index(file_hash(sample_bytes), sample_bytes)
         progress = st.progress(0.0, text="Starting...")
@@ -181,7 +239,7 @@ with eval_tab:
         cols[0].metric("Correct", f"{grades.count('correct')} / {len(rows)}")
         cols[1].metric("Partial", grades.count("partial"))
         cols[2].metric("Hallucinated", grades.count("hallucinated"))
-        cols[3].metric("Right page cited", f"{page_hits} / {len(page_rows)}")
+        cols[3].metric("Right page", f"{page_hits} / {len(page_rows)}")
         st.caption(f"{summarise(rows)} · results from {path.name}")
 
         only_problems = st.toggle("Show only questions that weren't correct")
@@ -213,75 +271,20 @@ with eval_tab:
         else:
             st.success("Every question was graded correct.")
 
-if index is None or not index["chunks"]:
-    with ask_tab:
-        st.subheader("Ask questions about your insurance policy")
-        st.write("Answers come only from the policy document, with the page for every fact.")
-        steps = [
-            (":material/upload_file:", "1. Choose a policy", "Upload a PDF, or use the sample car policy in the sidebar."),
-            (":material/chat:", "2. Ask a question", "For example, *Am I covered for hail damage?*"),
-            (":material/menu_book:", "3. Check the sources", "Every answer shows the policy text it came from."),
-        ]
-        for column, (icon, title, text) in zip(st.columns(3), steps):
-            with column.container(border=True, height="stretch"):
-                st.markdown(f"{icon} **{title}**")
-                st.caption(text)
-        if index is not None:
-            st.warning("No text found in this PDF. It may be a scanned image.")
-    st.stop()
-
-with ask_tab:
-    # Example questions, shown until the conversation starts.
-    example_clicked = None
-    if not st.session_state["messages"]:
-        st.subheader("What would you like to know?")
-        st.caption("Try an example, or type your own question below.")
-        for column, icon, (label, full_question) in zip(st.columns(3), EXAMPLE_ICONS, EXAMPLE_QUESTIONS.items()):
-            if column.button(label, icon=icon, help=full_question, width="stretch"):
-                example_clicked = full_question
-
-    # Replay the conversation so far (Streamlit redraws everything on each rerun).
-    for message in st.session_state["messages"]:
-        with st.chat_message(message["role"]):
-            if message["role"] == "assistant":
-                show_answer(message)
-            else:
-                st.markdown(escape_dollars(message["content"]))
-
-    typed = st.chat_input("Ask about your cover, e.g. Is flood damage covered?")
-    question = typed or example_clicked
-    if question:
-        st.session_state["messages"].append({"role": "user", "content": question})
-        with st.chat_message("user"):
-            st.markdown(escape_dollars(question))
-        with st.chat_message("assistant"):
-            try:
-                with st.spinner("Searching the policy..."):
-                    result = run_agent(get_client(), index, question)
-                message = {
-                    "role": "assistant",
-                    "content": result["answer"],
-                    "sources": result["sources"],
-                    "steps": result["steps"],
-                    "terms": key_terms(question),
-                }
-                st.session_state["messages"].append(message)
-                st.rerun()  # redraw from the saved history, so example buttons disappear cleanly
-            except anthropic.APIError as error:
-                st.session_state["messages"].pop()  # drop the unanswered question
-                st.error(f"Claude API error: {error}")
-
 with search_tab:
     # Debug view: see exactly what retrieval returns for a query, without Claude.
-    st.subheader("Retrieval debug")
+    st.header("Retrieval debug")
     st.caption("See exactly which chunks retrieval returns for a query, before Claude sees them.")
-    query = st.text_input("Search the policy", placeholder="e.g. hail damage to my car")
-    if query:
-        terms = key_terms(query)
-        for result in search(index, query):
-            with st.container(border=True):
-                st.markdown(
-                    f":blue-badge[Page {result['page']}] :gray-badge[{result['id']}] "
-                    f":gray-badge[score {result['score']:.3f}]"
-                )
-                st.markdown(highlight(result["text"], terms))
+    if not has_policy:
+        st.info("Choose a policy first.")
+    else:
+        query = st.text_input("Search the policy", placeholder="e.g. hail damage to my car")
+        if query:
+            terms = key_terms(query)
+            for result in search(index, query):
+                with st.container(border=True):
+                    st.markdown(
+                        f":gray-badge[Page {result['page']}] :gray-badge[{result['id']}] "
+                        f":gray-badge[score {result['score']:.3f}]"
+                    )
+                    st.markdown(highlight(result["text"], terms))

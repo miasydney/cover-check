@@ -1,0 +1,80 @@
+"""Visual styling the theme file can't do: the warm gradient, speech bubbles, glass cards.
+
+Streamlit gives elements stable CSS hooks: data-testid attributes, and a
+`st-key-<key>` class on any element created with key="...". We style those.
+"""
+
+import streamlit as st
+
+CSS = """
+<style>
+  /* Soft peach-to-mauve gradient behind the whole app */
+  [data-testid="stApp"] {
+    background:
+      radial-gradient(ellipse 65% 60% at 0% 65%, rgba(236, 170, 145, 0.75), transparent 70%),
+      radial-gradient(ellipse 70% 55% at 100% 100%, rgba(170, 120, 145, 0.65), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 60% 0%, rgba(255, 255, 255, 0.9), transparent 70%),
+      linear-gradient(180deg, #F6F2F0 0%, #EADCDA 100%);
+    background-attachment: fixed;
+  }
+  [data-testid="stHeader"], [data-testid="stBottom"] > div { background: transparent; }
+  .block-container { padding-top: 4rem; max-width: 760px; }
+
+  /* Frosted-glass sidebar */
+  [data-testid="stSidebar"] { background: rgba(255, 255, 255, 0.45); backdrop-filter: blur(18px); }
+  [data-testid="stSidebar"] h1 { font-size: 1.9rem; }
+
+  /* Big centred serif headline for the hero */
+  .st-key-hero, .st-key-hero h1, .st-key-hero p { text-align: center !important; }
+  .st-key-hero h1 { font-size: 3rem; line-height: 1.15; letter-spacing: -0.01em; padding: 1rem 0 0.25rem; }
+  .st-key-hero p { color: #5E5252; font-size: 1.05rem; }
+
+  /* Example questions as white speech bubbles, staggered left and right */
+  .st-key-bubbles { gap: 0.9rem; padding: 0.5rem 0 1.5rem; }
+  [class*="st-key-bubble_"] { width: fit-content !important; max-width: 80%; }
+  [class*="st-key-bubble_"] button {
+    background: #FFFFFF; color: #1B1717; border: none; text-align: left;
+    padding: 0.85rem 1.25rem; font-size: 1.05rem; font-weight: 400; line-height: 1.35;
+    box-shadow: 0 6px 24px rgba(80, 40, 40, 0.08);
+    border-radius: 22px 22px 22px 6px;
+  }
+  [class*="st-key-bubble_"] button p { font-size: 1.08rem; }
+  [class*="st-key-bubble_"] button:hover { background: #FFFFFF; transform: translateY(-1px); color: #1B1717; }
+  .st-key-bubble_1, .st-key-bubble_3 { margin-left: auto; }
+  .st-key-bubble_1 button, .st-key-bubble_3 button { border-radius: 22px 22px 6px 22px; }
+  .st-key-bubble_0 { margin-left: 4%; }
+  .st-key-bubble_2 { margin-left: 0; }
+
+  /* Chat: no avatars; the user's question is a right-aligned bubble, the answer a glass card */
+  [data-testid="stChatMessageAvatarUser"], [data-testid="stChatMessageAvatarAssistant"] { display: none; }
+  [data-testid="stChatMessage"] { padding: 0.9rem 1.2rem; background: transparent; }
+  [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+    background: #FFFFFF; width: fit-content; max-width: 78%; margin-left: auto;
+    border-radius: 22px 22px 6px 22px; box-shadow: 0 6px 24px rgba(80, 40, 40, 0.08);
+  }
+  [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) {
+    background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(12px);
+    border-radius: 22px 22px 22px 6px; box-shadow: 0 8px 30px rgba(80, 40, 40, 0.08);
+  }
+  [data-testid="stChatMessage"] [data-testid="stExpander"] details {
+    background: rgba(251, 247, 245, 0.8); border: none;
+  }
+
+  /* Chat input as a pill */
+  [data-testid="stChatInput"] { border-radius: 999px; box-shadow: 0 6px 24px rgba(80, 40, 40, 0.08); }
+
+  /* Glass cards for metrics and bordered containers */
+  [data-testid="stMetric"], [data-testid="stVerticalBlockBorderWrapper"] {
+    background: rgba(255, 255, 255, 0.65); border-radius: 18px;
+  }
+  [data-testid="stMetric"] { padding: 0.8rem 1.1rem; }
+  [data-testid="stMetricValue"] { font-family: "Newsreader", serif; }
+
+  /* Quieter tabs */
+  [data-testid="stTabs"] [role="tablist"] { justify-content: center; }
+</style>
+"""
+
+
+def apply_style():
+    st.html(CSS)

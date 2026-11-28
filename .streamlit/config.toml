@@ -1,15 +1,17 @@
 [theme]
 base = "light"
-primaryColor = "#1F3A5F"          # navy: buttons, links, active tab
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F3F6FA"
-textColor = "#1A2433"
-linkColor = "#1F3A5F"
-borderColor = "#E3E8EF"
+primaryColor = "#1B1717"            # near-black: pill buttons, active tab
+backgroundColor = "#FBF7F5"         # warm off-white (the gradient is added in style.py)
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#2A2424"
+linkColor = "#2A2424"
+borderColor = "#EADFDB"
 showWidgetBorder = true
-baseRadius = "10px"
-font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-headingFontWeights = [700, 600, 600]
+baseRadius = "18px"
+buttonRadius = "999px"              # fully rounded "pill" buttons
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+headingFont = "Newsreader:https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+headingFontWeights = [400, 400, 500]
 
 [theme.sidebar]
-backgroundColor = "#F3F6FA"
+backgroundColor = "#F6EEEB"
