@@ -1,6 +1,8 @@
 """All the settings you might want to tweak live here, in one place."""
 
 MODEL = "claude-sonnet-5-5"
+EFFORT = "medium"      # how hard Claude thinks: low / medium / high / xhigh / max
+MAX_TOKENS = 16000     # ceiling on each response (thinking + answer)
 
 # Ingest: how we split the policy into chunks
 CHUNK_SIZE = 800      # characters per chunk (approx)

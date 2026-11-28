@@ -7,8 +7,10 @@ in st.session_state (a dictionary that survives re-runs).
 
 from pathlib import Path
 
+import anthropic
 import streamlit as st
 
+from agent import run_agent
 from ingest import build_index, file_hash
 from retrieval import search
 
@@ -60,10 +62,36 @@ with st.sidebar:
 index = None
 if "pdf_bytes" in st.session_state:
     pdf_bytes = st.session_state["pdf_bytes"]
-    index = build_index(file_hash(pdf_bytes), pdf_bytes)
+    pdf_hash = file_hash(pdf_bytes)
+    index = build_index(pdf_hash, pdf_bytes)
+    # A new policy means a fresh conversation.
+    if st.session_state.get("chat_pdf_hash") != pdf_hash:
+        st.session_state["chat_pdf_hash"] = pdf_hash
+        st.session_state["messages"] = []
     with st.sidebar:
         st.caption(f"**{st.session_state['pdf_name']}**")
         st.caption(f"Indexed: {index['num_pages']} pages, {len(index['chunks'])} chunks")
+
+
+@st.cache_resource
+def get_client():
+    """One Anthropic client for the whole app. The key comes from secrets, never the code."""
+    return anthropic.Anthropic(api_key=st.secrets["ANTHROPIC_API_KEY"])
+
+
+def show_answer(message):
+    """Draw one assistant answer: text, then Sources and Agent steps expanders."""
+    st.markdown(message["content"])
+    if message.get("sources"):
+        with st.expander("Sources"):
+            for source in message["sources"]:
+                st.markdown(f"**Page {source['page']}** · `{source['id']}`")
+                st.caption(source["text"])
+    if message.get("steps"):
+        with st.expander("Agent steps"):
+            for i, step in enumerate(message["steps"], start=1):
+                st.markdown(f"{i}. {step}")
+
 
 # ---------- Main area ----------
 st.title("Cover Check")
@@ -72,13 +100,50 @@ st.write(
     "Answers come only from the document, with page citations."
 )
 
-# Temporary test page for step 2: type a search and see which chunks come back.
-st.subheader("Retrieval test")
-if index is None:
-    st.info("Upload a policy PDF or click **Use sample policy** in the sidebar.")
-elif not index["chunks"]:
-    st.warning("No text found in this PDF. It may be a scanned image.")
-else:
+ask_tab, eval_tab, search_tab = st.tabs(["Ask", "Evaluation", "Search test"])
+
+if index is None or not index["chunks"]:
+    with ask_tab:
+        if index is None:
+            st.info("Upload a policy PDF or click **Use sample policy** in the sidebar.")
+        else:
+            st.warning("No text found in this PDF. It may be a scanned image.")
+    st.stop()
+
+with ask_tab:
+    # Replay the conversation so far (Streamlit redraws everything on each rerun).
+    for message in st.session_state["messages"]:
+        with st.chat_message(message["role"]):
+            if message["role"] == "assistant":
+                show_answer(message)
+            else:
+                st.markdown(message["content"])
+
+    question = st.chat_input("Ask about your cover, e.g. Am I covered for hail damage?")
+    if question:
+        st.session_state["messages"].append({"role": "user", "content": question})
+        with st.chat_message("user"):
+            st.markdown(question)
+        with st.chat_message("assistant"):
+            try:
+                with st.spinner("Searching the policy..."):
+                    result = run_agent(get_client(), index, question)
+                message = {
+                    "role": "assistant",
+                    "content": result["answer"],
+                    "sources": result["sources"],
+                    "steps": result["steps"],
+                }
+                show_answer(message)
+                st.session_state["messages"].append(message)
+            except anthropic.APIError as error:
+                st.error(f"Claude API error: {error}")
+
+with eval_tab:
+    st.info("The evaluation runner arrives in step 5.")
+
+with search_tab:
+    # Debug view: see exactly what retrieval returns for a query, without Claude.
     query = st.text_input("Search the policy", placeholder="e.g. hail damage to my car")
     if query:
         for result in search(index, query):
