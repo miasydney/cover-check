@@ -1,4 +1,4 @@
-"""Cover Check - Streamlit UI.
+"""Am I Covered (Cover Check) - Streamlit UI.
 
 Streamlit re-runs this whole file from top to bottom every time the user
 clicks or types something. Anything we need to remember between runs goes
@@ -38,7 +38,7 @@ GRADE_LABELS = {
     "error": "⛔ Error",
 }
 
-st.set_page_config(page_title="Cover Check", page_icon="🛡️", layout="centered")
+st.set_page_config(page_title="Am I Covered", page_icon="🛡️", layout="centered")
 apply_style()
 
 
@@ -55,7 +55,8 @@ def password_gate():
         return
 
     with st.container(key="hero"):
-        st.title("Cover Check")
+        with st.container(key="brand_gate"):
+            st.title("Am I Covered")
         st.write("This demo is password protected.")
     entered = st.text_input("Password", type="password")
     if entered == expected:
@@ -213,7 +214,8 @@ st.session_state.setdefault("seen_uploads", set())
 
 # ---------- Sidebar: your policies ----------
 with st.sidebar:
-    st.title("Cover Check")
+    with st.container(key="brand_sidebar"):
+        st.title("Am I Covered")
     st.caption(
         "Ask questions about your insurance policies. "
         "Answers come only from the documents, with page citations."
