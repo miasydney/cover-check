@@ -41,7 +41,9 @@ No LangChain or other frameworks: just Python, the `anthropic` SDK, Streamlit, P
 | Run | Questions | Correct | Partial | Incorrect | Hallucinated | Right page cited |
 |---|---|---|---|---|---|---|
 | Template set (3 questions: answerable, unanswerable, tricky) | 3 | 3 | 0 | 0 | 0 | 2 / 2 |
-| Full test set | 20 | _TODO_ | | | | |
+| Full test set (10 answerable, 5 unanswerable, 5 tricky) | 20 | 20 | 0 | 0 | 0 | 15 / 15 |
+
+The judge's score isn't the whole story. Plain code checks on the same run found two failures it missed: answers average ~180 words (max 336) despite the "keep it short" rule, and 1 of 5 unanswerable questions didn't use the required "doesn't answer" phrase. A perfect score also suggests the questions are too easy. See [docs/failures.md](docs/failures.md).
 
 The test set mixes three question types: **answerable** (the policy states the answer), **unanswerable** (the policy is silent, so the app must say so) and **tricky** (an exclusion or condition changes the answer). Each failure is logged in [docs/failures.md](docs/failures.md) with its likely cause, the fix tried and the result.
 
@@ -50,7 +52,8 @@ The test set mixes three question types: **answerable** (the policy states the a
 - **Two-page spread PDFs gave wrong citations.** Citations initially used PDF page numbers, but each PDF page held two printed pages, so every citation was off. It was fixed by splitting spreads and checked against the printed footers: 46 / 46 pages match.
 - **Chunk boundaries can split a sentence.** In one answer Claude reported a passage about the Under 25 excess "was cut off". It was honest about it, but the full condition was lost.
 - **Generic questions can surface exclusion pages first.** For example, "is flood covered" retrieves the general exclusions pages alongside the cover section. The agent compensates by searching more than once.
-- **Answers run longer than "short".** The model tends to list every related excess and exclusion.
+- **Answers run longer than "short".** Answers average ~180 words because the model lists every related excess and exclusion. The LLM judge doesn't penalise this, so it only showed up in a word-count check.
+- **Partly answerable questions skip the required phrase.** For "how much is my premium?", the PDS explains how premiums are set but gives no figure, so the app explained that instead of saying "The policy doesn't answer this question."
 - **No follow-up memory.** Each question is answered on its own, so "what about flood?" after a hail question has no context.
 - **Text-only.** Scanned PDFs with no text layer can't be indexed, and tables come out as flattened text.
 - **Dollar amounts live elsewhere.** A PDS often says the excess is "shown on your policy details document", so the app can't give the figure. This is correct behaviour, but it can feel unhelpful.

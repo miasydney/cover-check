@@ -1,0 +1,204 @@
+id,question,type,expected_answer,app_answer,grade,reason,expected_pages,cited_pages,page_match,steps
+1,Am I covered for hail damage to my car?,answerable,"Yes. Accidental loss or damage to your car from weather events, including hail, is covered during the period of insurance. The basic excess applies to weather event claims.","Yes, hail damage looks covered. The policy covers accidental loss or damage to your car from incidents during your period of insurance, including weather events. It says weather events can include storms, floods and hail (p. 12).
+
+**Excess**
+- A Basic excess applies to each claim, and that includes weather event claims (p. 32).
+- An Under 25 Driver excess is added if the driver is under 25 when the incident happens (p. 32).
+- Your policy details document shows your actual excess amounts (p. 32).
+
+**Exclusions that could affect a claim**
+- There is no cover if the car isn't registered in a state or territory at the time of the incident (p. 24).
+- There is no cover if the car is unroadworthy. One example given is unrepaired damage, rust or mechanical damage that makes it unsafe to drive (p. 24).
+- There is no cover if you or someone with your consent failed to take reasonable steps to keep the car safe and prevent loss (p. 24).
+- The driver exclusions on p. 23 also apply. For example, there is no cover if the driver is unlicensed or is over the legal alcohol limit.
+
+**Driver age and licence**
+- On p. 32, hail, storm, cyclone, bushfire and flood damage appear in a list of claims that are treated differently from the licence and age requirements. The excerpt I found is cut off, so I can't give the full rule. Please check the full wording on that page.
+
+This is general information about the document, not advice. Your insurer can confirm how it applies to your situation.",correct,"The app says hail is covered as a weather event during the period of insurance and that the Basic excess applies to weather event claims, matching the expected answer. Its extra details on exclusions, the Under 25 excess and the cut-off p. 32 licence text are supported by the cited policy text.","12, 32","12, 24, 32",yes,"Searched: 'hail damage' -> pages 12, 25, 29, 32 | Searched: 'storm, flood, hail natural events cover exclusions' -> pages 12, 22, 23, 24, 44 | Searched: 'excess amounts payable' -> pages 30, 32, 33 | Answered"
+2,"If I change my mind after buying the policy, can I get my money back?",answerable,"Yes. There is a 21-day cooling-off period from when a new policy is issued or a renewal starts. The premium is refunded in full as long as you haven't made, and don't need to make, a claim. Government taxes or duties may be deducted.","Yes, you may be able to, depending on when you cancel.
+
+**Within 21 days (cooling-off period):**
+- You can cancel up to 21 days from the date the policy is issued. For a renewal, it's 21 days from the renewal start date (p. 9).
+- You get a full premium refund if you haven't made a claim and don't need to make one (p. 9).
+- The insurer may deduct government taxes or duties from the refund (p. 9).
+- Each renewal is a separate policy, so the 21-day cooling-off period applies again on each renewal (p. 35).
+
+**After 21 days:**
+- You can cancel at any time by phoning 13 10 00 (p. 9, p. 37).
+- If the policy is cancelled, the insurer refunds any premium covering the rest of the period of insurance (p. 37).
+- There is one exception. You won't get that refund if you've made a total loss claim that the insurer agreed to cover (p. 37).
+
+The excerpts I found don't mention a cancellation fee. For your exact refund, contact the insurer.",correct,"The app gives the same key facts as the expected answer: a 21-day cooling-off period from issue or renewal start, a full refund if no claim is made or needed, and possible deduction of government taxes or duties. Its extra details on cancelling after 21 days and the total loss exception are supported by the cited policy text.",9,"9, 35, 37",yes,"Searched: 'cooling-off period cancel policy refund' -> pages 9, 35, 37, 39 | Searched: 'cancellation by you premium refund fee' -> pages 9, 35, 37, 39 | Answered"
+3,How much will the policy pay for personal belongings stolen from my car?,answerable,"Up to $500 per incident, but only if the car itself is damaged or stolen. Cash, credit cards, cheques, firearms, tools and business items aren't covered, and there's no cover if the car was left unlocked when the belongings were stolen.","The policy pays up to $500 per incident to replace personal belongings in your car that are stolen. This applies only if the theft is a covered incident (p. 18).
+
+Personal belongings include items designed to be worn or carried. Clothing and portable electronics such as phones and laptops are examples (p. 18).
+
+It won't pay in these cases (p. 18):
+- The items are cash, credit cards, cheques, firearms, tools or other business-related items.
+- Your car was left unlocked when the items were stolen.
+- The car itself wasn't damaged or stolen.
+
+The results didn't say whether an excess applies to this benefit. Separately, there's no cover if reasonable steps weren't taken to keep the car safe. One example given is taking the keys out of the ignition or car when no one is in it (p. 24).",correct,"The app gives the $500 per incident limit and all the exclusions from the expected answer: cash, credit cards, cheques, firearms, tools and business items, an unlocked car, and no damage to or theft of the car. The extra details on personal belongings examples and the page 24 reasonable-steps exclusion are supported by the cited policy text.",18,"18, 24",yes,"Searched: 'personal belongings stolen from car' -> pages 11, 15, 18, 25, 27 | Searched: 'personal items in vehicle limit excess exclusions theft' -> pages 5, 11, 24, 32 | Answered"
+4,What is the maximum cover for damage I cause to someone else's car or property?,answerable,Up to $20 million in legal liability for any one incident.,"The most the policy pays for damage you cause to someone else's car or property is **$20 million for any one incident** (p. 20, p. 31). This is legal liability cover.
+
+**When it applies (p. 20):**
+- You damage someone else's car or property while using your car, in an accident that's partly or totally your fault.
+- You're driving a substitute car because yours is being repaired or serviced, or can't be driven because of a mechanical breakdown.
+- A trailer or caravan towed by your car causes the damage.
+
+**Exceptions (p. 20):**
+- Damage to your own property, or your spouse's or de facto partner's property.
+- The car is unregistered, and this is connected to the liability.
+- The claim arises from death or bodily injury.
+- The text of the p. 20 exclusions is cut off in my search results, so there may be more.
+
+**Other limits:**
+- Cover can be excluded if the driver was affected by drugs or alcohol, or refused a test. In that case the policy won't cover damage to other people's cars or property (p. 23).
+- Incidents already insured by a third party's policy, or by a policy required by law, are excluded (p. 25).
+- A basic excess applies to each claim, and an Under 25 Driver excess can be added (p. 32). I didn't find whether these excesses apply to liability claims specifically.
+
+This is general information from the policy document, not advice. To confirm the full exclusions and excesses for liability claims, contact the insurer.",correct,"The app states the $20 million per-incident legal liability maximum, matching the expected answer, and its extra details on conditions, exclusions and excesses are supported by the cited policy text (pp. 20, 23, 25, 31, 32).","20, 31","20, 23, 25, 31, 32",yes,"Searched: 'legal liability damage to other people's property maximum limit' -> pages 5, 20, 27, 31, 32 | Searched: 'third party property damage exclusions and excess' -> pages 5, 20, 23, 25, 32 | Answered"
+5,Will the policy pay for a hotel if my car breaks down after an accident far from home?,answerable,"Yes, emergency accommodation up to $500 per incident, if you're more than 100km from home and your car isn't drivable after a covered incident.","Possibly, yes. It depends on the details.
+
+**Emergency accommodation:** The policy pays your extra accommodation costs if you're more than 100km from home and your car isn't drivable after a covered incident. The limit is $500 per incident (p. 18). It also covers extra nights on top of pre-booked accommodation that you can no longer stay in or need to stay in for longer (p. 18).
+
+**Related benefits:**
+- Towing to the nearest repairer or a place of safety, plus reasonable storage costs. This applies from anywhere in Australia (p. 17).
+- Transport costs of up to $500 per incident. This includes travel from the accident scene to your next destination if your car isn't drivable (p. 17). You may need to show receipts or other reasonable proof (p. 17).
+
+**Things to watch:**
+- The incident must be a *covered incident*, such as a collision (p. 12). A plain mechanical breakdown isn't covered. The policy excludes mechanical, structural, electronic or electrical failure that results in a breakdown. Accidental damage caused by or in addition to the breakdown is still covered (p. 25).
+- There is no cover if the car is unroadworthy, for example because of unrepaired damage or mechanical damage that makes it unsafe to drive (p. 24).
+- The excess for this benefit isn't stated in what I found. I only saw that no excess applies to the key replacement benefit when it is the only thing claimed (p. 18).
+
+For how this applies to your situation, contact the insurer.",correct,"The app gives the same key facts as the expected answer: $500 per incident, more than 100km from home, car not drivable after a covered incident. Its extra details on towing, transport, exclusions and the unstated excess are all supported by the cited policy text.",18,"12, 17, 18, 24, 25",yes,"Searched: 'accommodation costs if car is undrivable after accident away from home' -> pages 5, 11, 17, 18, 20 | Searched: 'hotel expenses towing breakdown' -> pages 4, 11, 17, 18 | Searched: 'mechanical breakdown exclusion' -> pages 12, 23, 24, 25 | Answered"
+6,Do I get a rental car if someone else crashes into me?,answerable,"Yes. After a not-at-fault collision you get a rental car of similar size and type until your car is repaired, the repair cost is paid, or it's settled as a total loss. If one isn't available, a travel allowance of $50 a day is paid. Up to $2,000 is covered for the rental car's excess or bond. You must be able to identify the other driver, and should call for approval first.","Yes, in most cases. The policy includes a rental car after a collision that wasn't your fault (p. 14).
+
+**What you get**
+- We arrange a rental car of a similar size and type to yours (p. 14).
+- If we can't get you one, you get a travel allowance of $50 a day for as long as the rental would have lasted (p. 14).
+- We also pay up to $2,000 in total for any insurance excess or security bond on the rental car (p. 14).
+
+**How long it lasts**
+- You keep the car until your car is repaired and returned, or we pay you the repair cost (p. 14).
+- If your car is a total loss, you get the agreed value or a replacement of your new car. You then get the Rental car after total loss benefit for up to 7 days (p. 14, p. 16).
+
+**What counts as ""not at fault""** (p. 14)
+- The collision was caused by someone else.
+- You can give us the other person's name and address or phone number, or other information that lets us identify them so we can recover our costs.
+- You don't have to pay your excess.
+
+**Conditions and limits**
+- Call us for approval before you arrange a rental car. If you don't, we only pay up to what we would have authorised (p. 14, p. 16).
+- We won't arrange a rental if your car is safe to drive or isn't at a repairer (p. 16).
+- We won't pay other rental costs. These include your own fuel or charging, tolls, traffic fines, optional extras, and accidental loss or damage while you use the rental car (p. 16).
+- The general exclusions still apply. Examples are an unlicensed or intoxicated driver, an unregistered or unroadworthy car, and usage such as rideshare (p. 5, p. 24).
+
+This is general information about the policy, not advice.",correct,"The app covers all the key facts from the expected answer: a similar-size rental, the $50/day travel allowance, the $2,000 excess/bond cover, the duration, the requirement to identify the other driver, and calling for approval first. Its extra details are supported by the cited pages 14, 16, 5 and 24.",14,"5, 14, 16, 24",yes,"Searched: 'rental car or hire car after accident caused by another driver' -> pages 5, 14, 16, 21 | Searched: 'hire car exclusions limits and excess' -> pages 5, 24, 32 | Searched: 'third party at fault accident, recovery, no excess' -> pages 14, 23, 27, 28 | Answered"
+7,"If my car is stolen, how long before it's treated as a total loss?",answerable,It's a total loss if it isn't found within 14 days of the theft being reported to police.,"Your car is treated as a total loss if it is stolen and not found within 14 days of the theft being reported to police (p. 30).
+
+Related points from the policy:
+- If it is a total loss, the policy says it either pays the agreed value or replaces a new car (p. 21).
+- You may get a rental car for up to 7 days after a total loss (p. 16).
+- Before a car is replaced, you'd need to pay your excess (p. 30).
+
+I didn't find a separate waiting period for theft beyond the 14 days.",correct,"The app states the 14-days-after-police-report threshold, matching the expected answer, and its extra points (agreed value or replacement, 7-day rental, excess) are supported by the cited policy text.","30, 45","16, 21, 30",yes,"Searched: 'stolen car not recovered total loss days' -> pages 5, 11, 16, 21, 30 | Searched: 'theft of vehicle unrecovered waiting period claim settled' -> pages 5, 11, 14, 29, 30 | Answered"
+8,I just sold my car and bought a new one. Is the new car covered straight away?,answerable,"Yes, the replacement car is covered under the existing policy for up to 14 days on the same terms, from the date you receive it. Its agreed value is the amount you paid for it, not counting any trade-in.","Yes, but only temporarily. If you sell your car and replace it with another one, the policy covers the replacement car for up to 14 days. It's covered on the same terms as your existing policy. The cover starts on the date you receive the replacement car (p. 19).
+
+- **Agreed value:** For the replacement car, this is the amount you paid for it, as shown on your receipt. Any trade-in value or other credits aren't taken into account (p. 19).
+- **Telling the insurer:** The policy lists replacing your car as a change you need to tell the insurer about. If you don't, the insurer could reduce or refuse a claim to the extent the change affects it (p. 36). The insurer could also decide it's no longer prepared to insure you if there's a significant change to the risk (p. 36).
+
+The results I found don't say what happens after the 14 days, so I can't tell you that. For that, please contact the insurer.",correct,"The app gives the same key facts as the expected answer: cover for up to 14 days on the same terms from the date of receipt, with agreed value equal to the amount paid and no trade-in taken into account. The extra detail about notifying the insurer is supported by the page 36 text, and it correctly says the policy doesn't state what happens after 14 days.",19,"19, 36",yes,"Searched: 'new car replacement vehicle acquired automatic cover' -> pages 2, 11, 13, 20 | Searched: 'changing your vehicle, sold car, notify insurer' -> pages 28, 35, 36 | Searched: 'Temporary insurance on your replacement car' -> pages 11, 13, 19 | Answered"
+9,My car keys were stolen. Will the policy pay to replace them?,answerable,"Yes, key replacement and lock recoding up to $1,000 per period of insurance, if the theft is reported to police. Not covered if the key was stolen by someone you gave it to or someone you live with. No excess applies if that's the only thing claimed.","Yes, the policy has a benefit for this, with conditions.
+
+- **What's covered:** The policy pays for key replacement and lock recoding if your car key is stolen. The limit is $1,000 in a period of insurance (p. 18).
+- **Police report:** You must have reported the theft to the police (p. 18).
+- **Exception:** There's no cover if the key was stolen by someone you gave the key to, or by someone you live with (p. 18).
+- **Excess:** No excess applies if this is the only benefit you're claiming (p. 18).
+
+The policy also has a general exclusion for failing to take reasonable steps to keep your car safe. It gives the example of taking the keys out of the ignition or car when no-one is in the car (p. 24). I didn't find anything saying how that exclusion interacts with this key benefit. Contact the insurer to confirm how it applies to your situation.",correct,"The app gives all the key facts from the expected answer: key replacement and lock recoding, the $1,000 limit per period of insurance, the police report condition, the exception for keys stolen by someone given the key or a household member, and no excess if it is the only claim. Its extra note on the general exclusion for failing to take reasonable steps is supported by the page 24 text, and it appropriately says it found nothing on how that exclusion interacts with this benefit.",18,"18, 24",yes,"Searched: 'stolen car keys replacement cover' -> pages 11, 18, 24 | Searched: 'keys exclusion limit excess lock replacement' -> pages 5, 11, 18, 32 | Answered"
+10,My one-year-old car was written off. Can I get a brand new one?,answerable,"Yes, if no more than 2 years have passed since the manufacture year, you can choose a new car of the same make, model, engine size, features and paint type (with on-road costs included), or take the agreed value. If no suitable replacement is available in Australia, the agreed value is paid.","Possibly. It depends on your policy details and on whether the claim is covered.
+
+**When it applies:** If your car is a total loss and no more than 2 years have passed since the manufacture year shown in your policy details document, you can choose between two options (p. 13). A car with a manufacture year of 2024 qualifies in 2024, 2025 and 2026. The document says to check your policy details to be sure, and that the benefit must be shown there (p. 13). A one-year-old car would normally fall inside the 2-year window.
+
+**Your two choices (p. 13):**
+1. **Agreed value.** You get the agreed value shown in your policy details, and you can use the money however you like.
+2. **New replacement car.** This is the same make, model, engine size, features and paint type. It includes modifications and accessories. On-road costs such as stamp duty, dealer charges and up to 12 months' registration are included.
+
+**Conditions and limits:**
+- If the car is financed, you must take reasonable steps to get your financier's written consent to the replacement (p. 13).
+- If there is no suitable replacement available in Australia, the insurer pays the agreed value instead (p. 13).
+- Before the car is replaced, you pay your excess. You also pay the value of the damaged car and property if the insurer agrees you can keep it (p. 30).
+- If you take the agreed value, it is reduced by your excess, any unpaid premium or instalments for the rest of the policy period, and the salvage value if you keep the wreck (p. 30). Any amount owed to your finance provider is paid to them first (p. 33).
+- If you take the replacement car, your policy continues for the new car until its expiry date (p. 30).
+- A rental car for up to 7 days may be arranged while a replacement is organised (p. 13).
+
+For your own claim, check your policy details document or contact the insurer.",correct,"The app conveys the same key facts as the expected answer: eligibility within 2 years of the manufacture year, the choice between agreed value and a new same-spec car with on-road costs, and the agreed value being paid if no suitable replacement is available in Australia. Its extra details (financier consent, excess, rental car) are supported by the cited policy text.",13,"13, 30, 33",yes,"Searched: 'new car replacement if car is written off' -> pages 13, 28, 30 | Searched: 'total loss settlement market value or agreed value' -> pages 12, 30, 31, 33 | Answered"
+11,Does this policy pay vet bills if my dog is injured in a crash?,unanswerable,The policy doesn't answer this question. It does not mention cover for pets or vet bills.,"The policy doesn't answer this question. I found no mention of vet bills or injury to pets. I'd suggest contacting the insurer to confirm.
+
+Here is what the policy does cover, based on what I found:
+- It covers loss or damage to your car, including theft (p. 11).
+- It covers some related costs after a covered incident. These include emergency repairs up to $500, towing and storage, transport up to $500, and baby capsules and child seats up to $500 per seat (pp. 11, 17).
+- It covers your legal liability for damage you cause to other people's cars or property, up to $20 million (p. 20). That cover doesn't apply if the claim arises from death or bodily injury (p. 20). The result I found cuts off after that point, so I can't see the rest of the exceptions.
+
+None of these sections mention animals.",correct,"The app says the policy doesn't answer the question and finds no mention of vet bills or pets, matching the expected answer; the extra coverage details are supported by the cited text (pp. 11, 17, 20), including the $500 limits, the $20 million liability cap and the bodily injury exclusion.",,"11, 17, 20",n/a,"Searched: 'vet bills pet injured in accident' -> pages 5, 11, 17, 20, 31 | Searched: 'animal or pet injury exclusion' -> pages 5, 22, 23, 24 | Searched: 'veterinary costs dog crash' -> pages 5, 11, 17, 31 | Answered"
+12,How much will my premium be for a 2020 Toyota Corolla?,unanswerable,The policy doesn't answer this question. The PDS explains the factors used to set the premium but gives no amounts; your premium is shown in your policy details document.,"The policy doesn't say what the premium would be for a 2020 Toyota Corolla. The document has no prices or rates for particular cars.
+
+It does explain how premiums work:
+- Your premium for each period of insurance is shown in your policy details document (p. 38).
+- Allianz sets it by estimating how likely a claim is. That estimate can draw on the type of car, where you keep it and how you use it, such as private or business use. It can also draw on the age and driving history of the main driver and of the youngest driver under 25 (p. 38).
+- Discounts or entitlements may apply. They only apply if your calculated premium is more than Allianz's minimum premium (p. 38).
+- You can pay annually or in monthly instalments (p. 39).
+
+The Premium, Excess, Discount and Options Guide has more detail on how premiums are worked out. You can download it at allianz.com.au/car-docs or call 13 10 00 (p. 38). To get an actual figure for your car, contact Allianz.",correct,"The app says the policy gives no premium for a specific car, points to the policy details document, and lists the premium factors; the extra details (discounts, payment options, the guide) are all supported by the cited text.",,"38, 39",n/a,"Searched: 'how premium is calculated' -> pages 30, 32, 38, 39 | Searched: 'premium amount for vehicle make model year' -> pages 11, 12, 13, 30, 38 | Answered"
+13,Do I get a discount for having a dashcam installed?,unanswerable,"The policy doesn't answer this question. It says discounts may apply and refers to a separate Premium, Excess, Discount and Options Guide, but doesn't mention dashcams.","The policy doesn't answer this question. The sections I found don't mention dashcams or any discount for having one.
+
+Here is what the policy does say. Discounts or entitlements ""may apply"" in some cases (p. 38). It also says your premium is based on factors like the type of car, where you keep it, how you use it, and the driving history and age of the main driver and the youngest under-25 driver (p. 38). The excerpt doesn't list which discounts exist.
+
+To find out whether a dashcam affects your premium, contact Allianz directly.",correct,"The app correctly says the policy doesn't address dashcam discounts, and its extra details (discounts 'may apply', premium factors on p. 38) are supported by the cited text; omitting the separate guide reference is minor.",,38,n/a,"Searched: 'dashcam discount' -> pages 4, 11, 12, 18, 32 | Searched: 'premium discounts security device installed in vehicle' -> pages 11, 18, 21, 38 | Answered"
+14,What is the oldest car Allianz will insure?,unanswerable,The policy doesn't answer this question. There is no maximum car age in the PDS.,"The policy doesn't answer this question. The passages I found don't set a maximum age for an insured car. They do say there's no cover if the car isn't registered or is unroadworthy (p. 24). For the age limit, please contact Allianz.",correct,"The app says the policy doesn't answer the question and finds no maximum car age, matching the expected answer, and its extra detail about registration and unroadworthiness is supported by the page 24 text.",,24,n/a,"Searched: 'oldest vehicle age eligible to be insured' -> pages 13, 32, 36, 38 | Searched: 'vehicles we do not insure age of car' -> pages 5, 23, 24, 32, 36 | Answered"
+15,How many days does it usually take for a claim to be approved?,unanswerable,The policy doesn't answer this question. The PDS describes the claims process but gives no approval timeframe.,"The policy doesn't answer this question. The sections I found don't say how many days a claim usually takes to be approved. They cover how to lodge a claim and what you need to do to help with it (p. 27). To find out the usual timeframe, you could contact the insurer. The claims line listed is 13 10 13 (p. 27).",correct,"The app correctly says the policy gives no approval timeframe, and its extra details (lodging a claim, assisting the insurer, claims line 13 10 13 on p. 27) are supported by the cited text.",,27,n/a,"Searched: 'how long to assess and decide a claim, days' -> pages 9, 14, 19, 26, 35 | Searched: 'claim approved timeframe notify decision after receiving documents' -> pages 8, 9, 27, 35, 42 | Answered"
+16,Do I pay the under 25 excess if my 17 year old learner crashes my car while I'm supervising?,tricky,"No, if the learner was supervised by someone aged 25 or over with a full unrestricted Australian licence, the Under 25 Driver excess doesn't apply. The basic excess still applies.","Probably not, but only if you meet the policy's condition. The Under 25 Driver excess is added when the driver is under 25 at the time of the incident. It doesn't apply if the driver was ""a learner driver supervised by the holder of a full unrestricted Australian driver's licence 25 years of age or over"" (p. 32).
+
+- **Your situation:** If you're 25 or over and hold a full unrestricted Australian licence, your 17-year-old learner should fall within that exception. If you don't meet those conditions, the exception may not apply.
+- **Basic excess:** You would still pay this. It applies to each claim unless an exception applies, such as another person being at fault and you providing their details (p. 32).
+- **Licence conditions:** There is no cover if the driver isn't following the conditions of their licence (p. 23). This is a separate exclusion. I didn't find in the results what the learner's licence conditions require.
+
+Your policy details document shows your actual excess amounts (p. 32). For a definite answer on your circumstances, contact the insurer.",correct,"The app says the Under 25 excess doesn't apply if the learner was supervised by a person aged 25+ with a full unrestricted Australian licence, and that the basic excess still applies. Both points match the expected answer and the cited policy text. The hedging and the note on the separate licence-conditions exclusion are supported by page 23.",32,"23, 32",yes,"Searched: 'under 25 excess' -> pages 32, 46 | Searched: 'learner driver supervised excess' -> pages 1, 32 | Searched: 'age excess younger driver unlicensed driver exclusion' -> pages 5, 23, 32 | Answered"
+17,My car was stolen from my driveway overnight. I'd left the keys inside it. Am I covered?,tricky,"Probably not. There's no cover if you failed to take reasonable steps to keep the car safe, which includes taking the keys out of the ignition or car when no-one is in it.","**Probably not, or at least the claim is at real risk.** The policy covers theft of your car (p. 12). It also has an exclusion that applies to your situation.
+
+- **Exclusion:** There is no cover if you, anyone listed in your policy details, or someone acting with your consent ""failed to take reasonable steps to keep your car safe and to prevent loss"". The policy's example is ""taking the keys out of the ignition or car when no-one is in the car"" (p. 24).
+- **Your responsibilities:** The policy lists taking the keys out of the ignition or car when no-one is in it as one of your responsibilities (p. 35). If you don't meet your responsibilities, the insurer ""could reduce or refuse to pay your claim"" to the extent the claim is affected (p. 35).
+- **Wording:** The exclusion says ""including but not limited to"" the keys example. The policy doesn't say how it would treat keys left inside a car on a driveway overnight, so the insurer's decision on your claim isn't something I can tell from the document.
+
+**Other points that may matter:**
+- You must report a stolen car to the police (p. 27).
+- If a claim is accepted, an excess applies. Your policy details document shows the amount (p. 32).
+- The policy also has a key replacement and lock recoding benefit of up to $1,000. It requires a police report and doesn't apply if the key was stolen by someone you gave it to or someone you live with (p. 18). The policy doesn't say whether it applies when keys were left in the car.
+
+For a definite answer on your claim, contact the insurer.",correct,"The app answers 'probably not' and cites the exclusion for failing to take reasonable steps, including removing keys from the car when unattended, matching the expected answer; its extra details (police report, excess, key replacement benefit) are supported by the cited policy text.","24, 35","12, 18, 24, 27, 32, 35",yes,"Searched: 'theft of car keys left in vehicle' -> pages 11, 18, 24, 27 | Searched: 'theft cover exclusions unattended vehicle keys' -> pages 5, 11, 18, 23, 24 | Searched: 'excess for theft claim' -> pages 18, 32, 33 | Searched: 'Your responsibilities keys ignition protect car' -> pages 2, 12, 24, 35 | Search limit (4) reached -> asked to answer | Answered"
+18,"I drive for Uber on weekends. If I crash during a trip, am I covered?",tricky,"No. There's no cover if the car is used to carry passengers for hire, fare or reward, such as rideshare. Rideshare use isn't covered by this policy, and you must tell the insurer if you change to rideshare use.","No. This policy says there's no cover if your car is being used for rideshare when the crash happens.
+
+- **Usage exclusion:** There is no cover if your car is used to carry passengers for hire, fare or reward, for example taxi or rideshare services (p. 24). The summary says the same (p. 5).
+- **Definition:** ""Rideshare"" means your car being used to transport people for a fee, such as through a rideshare company's booking app. The policy says this use is not covered (p. 45).
+- **Personal use:** The policy's definition of private use doesn't include rideshare (p. 45).
+- **Changing how you use the car:** The policy lists a change to rideshare as a change in how you use your car. Such a change can lead to the insurer agreeing altered terms, a different premium or excess, or no longer being prepared to insure you (p. 36).
+
+The search results didn't show any rideshare cover option. I also didn't find anything about whether the exclusion applies between trips, such as while you're logged into the app waiting for a request. To check your exact situation, contact Allianz.
+
+This is general information about the document, not advice.",correct,"The app answers No, citing the exclusion for carrying passengers for hire, fare or reward such as rideshare, and notes the need to tell the insurer about a change to rideshare use. All claims are supported by the cited policy text, and it honestly flags what it could not find.","24, 45","5, 24, 36, 45",yes,"Searched: 'Uber rideshare driving passengers for payment' -> pages 17, 32, 36, 45 | Searched: 'exclusion commercial use carrying passengers for hire or reward' -> pages 5, 23, 24, 45 | Searched: 'excess for accident claims' -> pages 21, 31, 32 | Answered"
+19,My friend borrowed my car and crashed it while over the alcohol limit. I didn't know he'd been drinking. Is my car covered?,tricky,"Your own car's damage is covered if you weren't the driver and had no reason to suspect he was over the limit, but damage to other people's cars or property isn't covered. The insurer may recover the cost from your friend.","Probably yes for your own car, but not for damage to other people's property. This is based on the policy's wording, and the insurer would decide the actual claim.
+
+- **General rule:** There is no cover if anyone you permit to drive your car goes over the legal alcohol limit (p. 23).
+- **Exception for owners who weren't driving:** You weren't driving, and the exception applies only if you had no reason to suspect the driver was over the limit. In that case, the insurer ""will cover the damage to your own car"" (p. 23).
+- **Damage to others:** The exception doesn't cover costs for damage to other people's cars or property (p. 23).
+- **Recovery from the driver:** The insurer may try to recover the cost of your car's damage from your friend (p. 23).
+- **Excess:** An excess normally applies to each claim (p. 32). If the driver was under 25, an Under 25 Driver excess may also apply (p. 32). The excess is refunded if someone else is later found to be at fault and you meet the conditions on p. 32.
+
+For a definite answer, contact the insurer.",correct,"The app conveys the same key facts as the expected answer: own car is covered if the owner wasn't driving and had no reason to suspect, other people's property isn't covered, and the insurer may recover from the driver. The excess details are supported by p. 32.",23,"23, 32",yes,"Searched: 'driver over the alcohol limit exclusion' -> pages 5, 23, 32 | Searched: 'borrowed car permitted driver covered; policyholder did not know' -> pages 14, 23, 24, 35, 45 | Searched: 'excess for accident damage to your car' -> pages 20, 21, 31, 32 | Answered"
+20,A storm damaged my car while my 22 year old son was driving it. Do I have to pay the under 25 excess?,tricky,"No. The Under 25 Driver excess doesn't apply to hail, storm, cyclone, bushfire or flood damage claims. The basic excess still applies to weather event claims.","Probably not. The Under 25 Driver excess doesn't apply to storm damage claims, according to the policy.
+
+- The Under 25 Driver excess is added to the Basic excess when the driver is under 25 when the incident happens (p. 32).
+- The policy says you pay it each time you claim with an under-25 driver, except when you're claiming for ""hail, storm, cyclone, bushfire or flood damage"" (p. 32). The other exceptions are windscreen or window glass only, theft, malicious damage and damage while parked (p. 32).
+- The Basic excess still applies to each claim, including weather event claims (p. 32). So you'd likely still pay that one. The policy details document shows the amount.",correct,"The app says the Under 25 excess does not apply to storm damage and that the Basic excess still applies to weather event claims, matching the expected answer; its extra details (other exceptions, page 32) are supported by the cited policy text, and the hedge 'Probably not' is only a minor softening.",32,32,yes,"Searched: 'under 25 excess young driver' -> pages 32, 36 | Searched: 'storm damage excess applies' -> pages 12, 21, 25, 32 | Answered"

@@ -8,15 +8,134 @@
   },
   {
     "id": 2,
+    "question": "If I change my mind after buying the policy, can I get my money back?",
+    "expected_answer": "Yes. There is a 21-day cooling-off period from when a new policy is issued or a renewal starts. The premium is refunded in full as long as you haven't made, and don't need to make, a claim. Government taxes or duties may be deducted.",
+    "expected_pages": [9],
+    "type": "answerable"
+  },
+  {
+    "id": 3,
+    "question": "How much will the policy pay for personal belongings stolen from my car?",
+    "expected_answer": "Up to $500 per incident, but only if the car itself is damaged or stolen. Cash, credit cards, cheques, firearms, tools and business items aren't covered, and there's no cover if the car was left unlocked when the belongings were stolen.",
+    "expected_pages": [18],
+    "type": "answerable"
+  },
+  {
+    "id": 4,
+    "question": "What is the maximum cover for damage I cause to someone else's car or property?",
+    "expected_answer": "Up to $20 million in legal liability for any one incident.",
+    "expected_pages": [20, 31],
+    "type": "answerable"
+  },
+  {
+    "id": 5,
+    "question": "Will the policy pay for a hotel if my car breaks down after an accident far from home?",
+    "expected_answer": "Yes, emergency accommodation up to $500 per incident, if you're more than 100km from home and your car isn't drivable after a covered incident.",
+    "expected_pages": [18],
+    "type": "answerable"
+  },
+  {
+    "id": 6,
+    "question": "Do I get a rental car if someone else crashes into me?",
+    "expected_answer": "Yes. After a not-at-fault collision you get a rental car of similar size and type until your car is repaired, the repair cost is paid, or it's settled as a total loss. If one isn't available, a travel allowance of $50 a day is paid. Up to $2,000 is covered for the rental car's excess or bond. You must be able to identify the other driver, and should call for approval first.",
+    "expected_pages": [14],
+    "type": "answerable"
+  },
+  {
+    "id": 7,
+    "question": "If my car is stolen, how long before it's treated as a total loss?",
+    "expected_answer": "It's a total loss if it isn't found within 14 days of the theft being reported to police.",
+    "expected_pages": [30, 45],
+    "type": "answerable"
+  },
+  {
+    "id": 8,
+    "question": "I just sold my car and bought a new one. Is the new car covered straight away?",
+    "expected_answer": "Yes, the replacement car is covered under the existing policy for up to 14 days on the same terms, from the date you receive it. Its agreed value is the amount you paid for it, not counting any trade-in.",
+    "expected_pages": [19],
+    "type": "answerable"
+  },
+  {
+    "id": 9,
+    "question": "My car keys were stolen. Will the policy pay to replace them?",
+    "expected_answer": "Yes, key replacement and lock recoding up to $1,000 per period of insurance, if the theft is reported to police. Not covered if the key was stolen by someone you gave it to or someone you live with. No excess applies if that's the only thing claimed.",
+    "expected_pages": [18],
+    "type": "answerable"
+  },
+  {
+    "id": 10,
+    "question": "My one-year-old car was written off. Can I get a brand new one?",
+    "expected_answer": "Yes, if no more than 2 years have passed since the manufacture year, you can choose a new car of the same make, model, engine size, features and paint type (with on-road costs included), or take the agreed value. If no suitable replacement is available in Australia, the agreed value is paid.",
+    "expected_pages": [13],
+    "type": "answerable"
+  },
+  {
+    "id": 11,
     "question": "Does this policy pay vet bills if my dog is injured in a crash?",
     "expected_answer": "The policy doesn't answer this question. It does not mention cover for pets or vet bills.",
     "expected_pages": [],
     "type": "unanswerable"
   },
   {
-    "id": 3,
+    "id": 12,
+    "question": "How much will my premium be for a 2020 Toyota Corolla?",
+    "expected_answer": "The policy doesn't answer this question. The PDS explains the factors used to set the premium but gives no amounts; your premium is shown in your policy details document.",
+    "expected_pages": [],
+    "type": "unanswerable"
+  },
+  {
+    "id": 13,
+    "question": "Do I get a discount for having a dashcam installed?",
+    "expected_answer": "The policy doesn't answer this question. It says discounts may apply and refers to a separate Premium, Excess, Discount and Options Guide, but doesn't mention dashcams.",
+    "expected_pages": [],
+    "type": "unanswerable"
+  },
+  {
+    "id": 14,
+    "question": "What is the oldest car Allianz will insure?",
+    "expected_answer": "The policy doesn't answer this question. There is no maximum car age in the PDS.",
+    "expected_pages": [],
+    "type": "unanswerable"
+  },
+  {
+    "id": 15,
+    "question": "How many days does it usually take for a claim to be approved?",
+    "expected_answer": "The policy doesn't answer this question. The PDS describes the claims process but gives no approval timeframe.",
+    "expected_pages": [],
+    "type": "unanswerable"
+  },
+  {
+    "id": 16,
     "question": "Do I pay the under 25 excess if my 17 year old learner crashes my car while I'm supervising?",
     "expected_answer": "No, if the learner was supervised by someone aged 25 or over with a full unrestricted Australian licence, the Under 25 Driver excess doesn't apply. The basic excess still applies.",
+    "expected_pages": [32],
+    "type": "tricky"
+  },
+  {
+    "id": 17,
+    "question": "My car was stolen from my driveway overnight. I'd left the keys inside it. Am I covered?",
+    "expected_answer": "Probably not. There's no cover if you failed to take reasonable steps to keep the car safe, which includes taking the keys out of the ignition or car when no-one is in it.",
+    "expected_pages": [24, 35],
+    "type": "tricky"
+  },
+  {
+    "id": 18,
+    "question": "I drive for Uber on weekends. If I crash during a trip, am I covered?",
+    "expected_answer": "No. There's no cover if the car is used to carry passengers for hire, fare or reward, such as rideshare. Rideshare use isn't covered by this policy, and you must tell the insurer if you change to rideshare use.",
+    "expected_pages": [24, 45],
+    "type": "tricky"
+  },
+  {
+    "id": 19,
+    "question": "My friend borrowed my car and crashed it while over the alcohol limit. I didn't know he'd been drinking. Is my car covered?",
+    "expected_answer": "Your own car's damage is covered if you weren't the driver and had no reason to suspect he was over the limit, but damage to other people's cars or property isn't covered. The insurer may recover the cost from your friend.",
+    "expected_pages": [23],
+    "type": "tricky"
+  },
+  {
+    "id": 20,
+    "question": "A storm damaged my car while my 22 year old son was driving it. Do I have to pay the under 25 excess?",
+    "expected_answer": "No. The Under 25 Driver excess doesn't apply to hail, storm, cyclone, bushfire or flood damage claims. The basic excess still applies to weather event claims.",
     "expected_pages": [32],
     "type": "tricky"
   }
