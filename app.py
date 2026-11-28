@@ -138,10 +138,18 @@ def policy_card(policy_id, policy, is_active):
             st.text_input("Title", key=f"title_{policy_id}", label_visibility="collapsed",
                           placeholder="Name this policy")
         st.caption(f":material/check_circle: Uploaded · {policy['num_pages']} pages")
-        select_col, remove_col = st.columns([3, 2], vertical_alignment="center")
+        select_col, file_col, remove_col = st.columns([4, 3, 4], vertical_alignment="center", gap="small")
+        # Saves the original PDF; most browsers then open it from the downloads bar.
+        # on_click="ignore" stops Streamlit rerunning the whole app on click.
+        title = st.session_state.get(f"title_{policy_id}") or "policy"
+        file_col.download_button(
+            ":material/download:", data=policy["pdf_bytes"], file_name=f"{title}.pdf", mime="application/pdf",
+            type="tertiary", on_click="ignore",
+            key=f"file_{policy_id}", help="Download the original PDF",
+        )
         if is_active:
             select_col.markdown(":gray-badge[Selected]")
-        elif select_col.button("Ask about this", key=f"select_{policy_id}", type="tertiary"):
+        elif select_col.button("Select", key=f"select_{policy_id}", type="tertiary", help="Ask questions about this policy"):
             st.session_state["active_id"] = policy_id
             st.rerun()
         if remove_col.button("Remove", key=f"remove_{policy_id}", type="tertiary"):
