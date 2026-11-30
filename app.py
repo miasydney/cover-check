@@ -18,13 +18,58 @@ from retrieval import search
 from style import apply_style
 
 SAMPLE_POLICY = Path(__file__).parent / "data" / "sample_policy.pdf"
-# Shown as tappable speech bubbles on the home screen.
-EXAMPLE_QUESTIONS = [
-    "Am I covered for hail damage?",
-    "My keys were stolen. Will you pay to replace them?",
-    "Do I get a rental car if someone crashes into me?",
-    "What if my 17 year old learner crashes my car?",
-]
+# Shown as tappable speech bubbles on the home screen, matched to the selected
+# policy's type emoji. With no policy yet, the car questions go with the sample.
+EXAMPLE_QUESTIONS = {
+    "🚗": [
+        "Am I covered for hail damage?",
+        "My keys were stolen. Will you pay to replace them?",
+        "Do I get a rental car if someone crashes into me?",
+        "What if my 17 year old learner crashes my car?",
+    ],
+    "🏠": [
+        "Am I covered if a storm damages my roof?",
+        "Is flood damage covered?",
+        "Are my belongings covered if I'm burgled?",
+        "Will you pay for somewhere to stay if my home is unliveable?",
+    ],
+    "🩺": [
+        "What's the waiting period for pre-existing conditions?",
+        "Am I covered for dental and optical?",
+        "Is pregnancy and birth covered?",
+        "Do I have to pay an excess for a hospital stay?",
+    ],
+    "🐶": [
+        "Is my pet covered if they're hit by a car?",
+        "Are routine vet check-ups and vaccinations covered?",
+        "What's the waiting period for illness?",
+        "Are pre-existing conditions excluded?",
+    ],
+    "✈️": [
+        "Am I covered if my flight is cancelled?",
+        "What if my luggage is lost or stolen?",
+        "Am I covered for medical treatment overseas?",
+        "Are adventure activities like skiing covered?",
+    ],
+    "❤️": [
+        "Who gets paid if I die?",
+        "Are there any exclusions for suicide or self-harm?",
+        "Is a terminal illness covered?",
+        "When can the insurer refuse to pay?",
+    ],
+    "🏢": [
+        "Am I covered if a customer is injured at my premises?",
+        "Is loss of income covered if I can't trade?",
+        "Are my business tools and equipment covered?",
+        "Is cyber attack or data breach covered?",
+    ],
+    "📄": [
+        "What does this policy cover?",
+        "What isn't covered?",
+        "How do I make a claim?",
+        "Can I cancel and get a refund?",
+    ],
+}
 # Emoji picker options for the type of insurance.
 POLICY_TYPES = {
     "🚗": "Car", "🏠": "Home", "🩺": "Health", "🐶": "Pet",
@@ -163,14 +208,15 @@ def get_client():
     return anthropic.Anthropic(api_key=st.secrets["ANTHROPIC_API_KEY"])
 
 
-def show_hero(has_policy):
+def show_hero(has_policy, policy_emoji):
     """The home screen: speech-bubble example questions and a big serif headline.
 
-    Tapping a bubble asks that question. With no policy chosen yet, it loads
-    the sample policy first.
+    The questions match the policy's type (car, home, pet...). Tapping a bubble
+    asks that question. With no policy chosen yet, it loads the sample policy first.
     """
+    examples = EXAMPLE_QUESTIONS.get(policy_emoji, EXAMPLE_QUESTIONS["📄"])
     with st.container(key="bubbles"):
-        for i, example in enumerate(EXAMPLE_QUESTIONS):
+        for i, example in enumerate(examples):
             if st.button(example, key=f"bubble_{i}"):
                 if not has_policy:
                     add_sample_policy()
@@ -270,7 +316,9 @@ with ask_tab:
         with st.container(key="active_policy"):
             st.markdown(f":gray-badge[{policy_label(active_id)}]")
     if not messages and not pending:
-        show_hero(has_policy)
+        # No policy yet: show car questions, since tapping one loads the sample car policy.
+        emoji = st.session_state.get(f"emoji_{active_id}") if active else "🚗"
+        show_hero(has_policy, emoji)
     if index is not None and not index["chunks"]:
         st.warning("No text found in this PDF. It may be a scanned image.")
 
